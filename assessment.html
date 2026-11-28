@@ -23,7 +23,7 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
     <style>
         body { background-color: #050505; color: #f5f5f5; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
@@ -69,13 +69,63 @@
 
         .progress-container { width: 100%; background: #141414; height: 4px; border-radius: 10px; margin-bottom: 30px; overflow: hidden; border: 1px solid rgba(229, 208, 161, 0.1); }
         #bar-fill-one, #bar-fill-burnout { height: 100%; background: #E5D0A1; width: 16.6%; transition: width 0.5s ease; }
-        #grafico-container-one, #grafico-container-burnout { position: relative; margin-top: 24px; padding: 20px; background: rgba(20,20,20,0.4); border-radius: 8px; }
+
+        /* Cornice Bianca ad Alto Contrasto per Ruote e Grafici */
+        .wheel-frame-card {
+            width: 100%;
+            max-width: 620px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 2px solid rgba(229, 208, 161, 0.85);
+            border-radius: 16px;
+            padding: 14px 10px 10px 10px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(15, 23, 42, 0.08) inset;
+        }
+        .wheel-frame-hint {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #475569;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .interactive-canvas-container {
+            width: 100%;
+            position: relative;
+        }
+        .interactive-canvas-container canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: crosshair;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        .chart-white-card {
+            position: relative;
+            margin-top: 24px;
+            padding: 20px;
+            background: #ffffff;
+            border: 2px solid rgba(229, 208, 161, 0.85);
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        }
         canvas { max-width: 100%; }
 
-        .interactive-canvas-container { width: 100%; max-width: 540px; margin: 0 auto; position: relative; }
-        .interactive-canvas-container canvas { width: 100%; height: auto; cursor: crosshair; user-select: none; touch-action: none; }
         .btn-reset-top { background: rgba(255,255,255,0.06); color: #E5D0A1; border: 1px solid rgba(229, 208, 161, 0.3); padding: 7px 14px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
         .btn-reset-top:hover { background: #E5D0A1; color: #050505; }
+
+        .step-mini-btn {
+            width: 22px; height: 22px; border-radius: 4px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+            color: #f5f5f5; font-size: 12px; font-weight: 700; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.15s ease;
+        }
+        .step-mini-btn:hover { background: #E5D0A1; color: #050505; border-color: #E5D0A1; }
     </style>
 </head>
 <body class="antialiased font-sans selection:bg-premium-champagne selection:text-premium-950">
@@ -117,7 +167,7 @@
         </div>
     </header>
 
-    <main class="flex-grow pt-36 pb-24 relative px-6 z-10">
+    <main class="flex-grow pt-36 pb-24 relative px-4 sm:px-6 z-10">
         <div class="max-w-6xl mx-auto">
             
             <div class="text-center mb-12" id="hub-header">
@@ -145,7 +195,7 @@
                 <!-- GRIGLIA SIMMETRICA A 8 STRUMENTI -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12" id="cards-grid">
                     
-                    <!-- FLOW ASSESSMENT (NUOVO) -->
+                    <!-- FLOW ASSESSMENT -->
                     <div data-cat="business sport life" onclick="window.location.href='diagnosi-performance.html'" class="glass-panel meta-card p-8 rounded-lg flex flex-col h-full relative overflow-hidden group border-l-4 border-l-[#d4af37]">
                         <div class="w-12 h-12 rounded-full bg-premium-800 flex items-center justify-center text-[#d4af37] mb-6 border border-[#d4af37]/30"><i data-lucide="zap" class="w-5 h-5"></i></div>
                         <h3 class="text-xl font-serif text-white font-semibold mb-3">FLOW Assessment</h3>
@@ -213,7 +263,7 @@
             </div>
 
             <!-- 1. RUOTA DELLA VITA -->
-            <div id="ruota-vita-app" class="hidden-step glass-panel p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#E5D0A1]">
+            <div id="ruota-vita-app" class="hidden-step glass-panel p-4 sm:p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#E5D0A1]">
                 <div class="flex flex-wrap items-center justify-between border-b border-white/5 pb-5 mb-6 gap-4">
                     <button type="button" onclick="tornaIndietro()" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> Tutti gli Strumenti
@@ -227,21 +277,26 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 flex flex-col items-center">
-                        <div class="interactive-canvas-container"><canvas id="wheelCanvasVita" width="600" height="600"></canvas></div>
+                        <div class="wheel-frame-card">
+                            <div class="wheel-frame-hint">Tocca o trascina dentro ogni spicchio (1 – 10)</div>
+                            <div class="interactive-canvas-container">
+                                <canvas id="wheelCanvasVita"></canvas>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="lg:col-span-5 space-y-5">
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-white/10 text-left">
                             <h4 class="text-xs uppercase tracking-widest text-[#E5D0A1] font-semibold mb-2">Come Compilare la Ruota (Legenda)</h4>
                             <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                                Clicca o trascina dentro ogni spicchio per assegnare un punteggio da <strong>1</strong> (centro) a <strong>10</strong> (bordo esterno):
+                                Clicca sugli spicchi della ruota oppure usa i pulsanti <strong>− / +</strong> qui sotto per assegnare il punteggio da <strong>1</strong> a <strong>10</strong>:
                             </p>
                             <ul class="text-[11px] text-gray-400 space-y-1 mb-4">
                                 <li>• <strong class="text-red-400">1 – 4 (Area Critica):</strong> Bassa soddisfazione, priorità d'intervento.</li>
                                 <li>• <strong class="text-yellow-400">5 – 7 (In Evoluzione):</strong> Discreto equilibrio, margine di crescita.</li>
                                 <li>• <strong class="text-green-400">8 – 10 (Punto di Forza):</strong> Piena soddisfazione e solidità.</li>
                             </ul>
-                            <div id="legenda-live-vita" class="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/5 text-[11px]"></div>
+                            <div id="legenda-live-vita" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-white/5 text-[11px]"></div>
                         </div>
 
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-[#E5D0A1]/20 text-left">
@@ -273,7 +328,7 @@
             </div>
 
             <!-- 2. RUOTA DELL'ATLETA -->
-            <div id="ruota-atleta-app" class="hidden-step glass-panel p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#ff6b6b]">
+            <div id="ruota-atleta-app" class="hidden-step glass-panel p-4 sm:p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#ff6b6b]">
                 <div class="flex flex-wrap items-center justify-between border-b border-white/5 pb-5 mb-6 gap-4">
                     <button type="button" onclick="tornaIndietro()" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> Tutti gli Strumenti
@@ -287,21 +342,26 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 flex flex-col items-center">
-                        <div class="interactive-canvas-container"><canvas id="wheelCanvasAtleta" width="600" height="600"></canvas></div>
+                        <div class="wheel-frame-card">
+                            <div class="wheel-frame-hint">Tocca o trascina dentro ogni spicchio (1 – 10)</div>
+                            <div class="interactive-canvas-container">
+                                <canvas id="wheelCanvasAtleta"></canvas>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="lg:col-span-5 space-y-5">
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-white/10 text-left">
                             <h4 class="text-xs uppercase tracking-widest text-[#ff6b6b] font-semibold mb-2">Come Compilare la Ruota (Legenda)</h4>
                             <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                                Clicca dentro ogni spicchio per valutare la tua preparazione attuale da <strong>1</strong> (centro) a <strong>10</strong> (bordo esterno):
+                                Clicca sugli spicchi della ruota oppure usa i pulsanti <strong>− / +</strong> qui sotto per valutare la tua preparazione attuale da <strong>1</strong> a <strong>10</strong>:
                             </p>
                             <ul class="text-[11px] text-gray-400 space-y-1 mb-4">
                                 <li>• <strong class="text-red-400">1 – 4 (Gap Agonistico):</strong> Area vulnerabile sotto pressione.</li>
                                 <li>• <strong class="text-yellow-400">5 – 7 (Buona Base):</strong> Performance discreta ma migliorabile.</li>
                                 <li>• <strong class="text-green-400">8 – 10 (Peak State):</strong> Massima prontezza mentale e fisica.</li>
                             </ul>
-                            <div id="legenda-live-atleta" class="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/5 text-[11px]"></div>
+                            <div id="legenda-live-atleta" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-white/5 text-[11px]"></div>
                         </div>
 
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-[#ff6b6b]/20 text-left">
@@ -333,7 +393,7 @@
             </div>
 
             <!-- 3. RUOTA DEL MANAGER -->
-            <div id="ruota-manager-app" class="hidden-step glass-panel p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#8c7ae6]">
+            <div id="ruota-manager-app" class="hidden-step glass-panel p-4 sm:p-6 md:p-10 rounded-xl shadow-2xl border-t-2 border-t-[#8c7ae6]">
                 <div class="flex flex-wrap items-center justify-between border-b border-white/5 pb-5 mb-6 gap-4">
                     <button type="button" onclick="tornaIndietro()" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2 text-xs uppercase tracking-widest">
                         <i data-lucide="arrow-left" class="w-4 h-4"></i> Tutti gli Strumenti
@@ -347,21 +407,26 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 flex flex-col items-center">
-                        <div class="interactive-canvas-container"><canvas id="wheelCanvasManager" width="600" height="600"></canvas></div>
+                        <div class="wheel-frame-card">
+                            <div class="wheel-frame-hint">Tocca o trascina dentro ogni spicchio (1 – 10)</div>
+                            <div class="interactive-canvas-container">
+                                <canvas id="wheelCanvasManager"></canvas>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="lg:col-span-5 space-y-5">
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-white/10 text-left">
                             <h4 class="text-xs uppercase tracking-widest text-[#8c7ae6] font-semibold mb-2">Come Compilare la Ruota (Legenda)</h4>
                             <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                                Clicca dentro ogni spicchio per valutare le tue competenze esecutive da <strong>1</strong> (centro) a <strong>10</strong> (bordo esterno):
+                                Clicca sugli spicchi della ruota oppure usa i pulsanti <strong>− / +</strong> qui sotto per valutare le tue competenze esecutive da <strong>1</strong> a <strong>10</strong>:
                             </p>
                             <ul class="text-[11px] text-gray-400 space-y-1 mb-4">
                                 <li>• <strong class="text-red-400">1 – 4 (Area di Dispersione):</strong> Collo di bottiglia operativo.</li>
                                 <li>• <strong class="text-yellow-400">5 – 7 (Competenze Attive):</strong> Gestione funzionale da consolidare.</li>
                                 <li>• <strong class="text-green-400">8 – 10 (Eccellenza Esecutiva):</strong> Leadership solida e strategica.</li>
                             </ul>
-                            <div id="legenda-live-manager" class="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/5 text-[11px]"></div>
+                            <div id="legenda-live-manager" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-white/5 text-[11px]"></div>
                         </div>
 
                         <div class="bg-premium-900/70 p-5 rounded-lg border border-[#8c7ae6]/20 text-left">
@@ -393,7 +458,7 @@
             </div>
 
             <!-- 4. ONE PROFILE -->
-            <div id="one-profile-app" class="hidden-step glass-panel p-8 md:p-12 rounded-xl shadow-2xl max-w-2xl mx-auto border-t-2 border-t-[#feca57]">
+            <div id="one-profile-app" class="hidden-step glass-panel p-6 sm:p-8 md:p-12 rounded-xl shadow-2xl max-w-2xl mx-auto border-t-2 border-t-[#feca57]">
                 <div class="text-center border-b border-white/5 pb-8 mb-8 relative">
                     <button type="button" onclick="tornaIndietro()" class="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
                     <h2 class="font-serif text-3xl font-bold text-white tracking-widest uppercase">ONE Profile</h2>
@@ -434,7 +499,7 @@
 
                 <div id="step-result" class="hidden-step text-center">
                     <h3 class="text-3xl text-premium-champagne font-serif mb-2">La Tua Mappa O.N.E.</h3>
-                    <div id="grafico-container-one"><canvas id="grafico-one"></canvas></div>
+                    <div id="grafico-container-one" class="chart-white-card"><canvas id="grafico-one"></canvas></div>
                     <div class="mt-8 pt-6 border-t border-white/10">
                         <a href="contatti.html" class="btn-gold-solid inline-block">Prenota Call di Analisi</a>
                     </div>
@@ -442,7 +507,7 @@
             </div>
 
             <!-- 5. STRESS & CARICO MENTALE -->
-            <div id="burnout-app" class="hidden-step glass-panel p-8 md:p-12 rounded-xl shadow-2xl max-w-2xl mx-auto border-t-2 border-t-[#1dd1a1]">
+            <div id="burnout-app" class="hidden-step glass-panel p-6 sm:p-8 md:p-12 rounded-xl shadow-2xl max-w-2xl mx-auto border-t-2 border-t-[#1dd1a1]">
                 <div class="text-center border-b border-white/5 pb-8 mb-8 relative">
                     <button type="button" onclick="tornaIndietro()" class="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
                     <h2 class="font-serif text-3xl font-bold text-white tracking-widest uppercase">Stress & Carico Mentale</h2>
@@ -485,7 +550,7 @@
 
                 <div id="burnout-result" class="hidden-step text-center">
                     <h3 class="text-3xl text-premium-champagne font-serif mb-2">Il Tuo Profilo Energetico</h3>
-                    <div id="grafico-container-burnout"><canvas id="grafico-burnout"></canvas></div>
+                    <div id="grafico-container-burnout" class="chart-white-card"><canvas id="grafico-burnout"></canvas></div>
                     <div class="mt-8 pt-6 border-t border-white/10">
                         <a href="contatti.html" class="btn-gold-solid inline-block">Prenota Call Strategica</a>
                     </div>
@@ -517,20 +582,43 @@
             });
         }
 
-        function drawRoundedRect(ctx, x, y, w, h, r, fCol) {
-            ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-            ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h);
-            ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
-            ctx.closePath(); ctx.fillStyle=fCol; ctx.fill();
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
         }
 
-        // MOTORE RUOTE INTERATTIVE (PARTENZA DA ZERO + LEGENDA IN TEMPO REALE)
+        // MOTORE RUOTE INTERATTIVE HD SU CORNICE BIANCA AD ALTO CONTRASTO
         function createInteractiveWheel(key, canvasId, categories) {
             const canvas = document.getElementById(canvasId);
             const ctx = canvas.getContext('2d');
             let scores = Array(categories.length).fill(0);
             let isDragging = false;
-            const maxRad = 155, inRad = 35;
+
+            // Coordinate logiche ottimizzate per leggibilità su PC e Smartphone
+            const W = 680;
+            const H = 620;
+            const cX = W / 2;
+            const cY = H / 2;
+            const inRad = 32;
+            const maxRad = 200;
+            const lRadX = 274;
+            const lRadY = 248;
+
+            function configureHiDPI() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 3);
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
 
             function aggiornaLegendaLive() {
                 const legEl = document.getElementById('legenda-live-' + key);
@@ -540,9 +628,16 @@
                 let htmlLeg = '';
                 let htmlHid = '';
                 categories.forEach((c, i) => {
-                    htmlLeg += `<div class="flex items-center justify-between bg-premium-950/60 px-2.5 py-1.5 rounded border border-white/5">
-                        <span class="flex items-center gap-1.5 text-gray-300 font-medium truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${c.color}"></span>${c.name}</span>
-                        <strong class="text-white ml-2">${scores[i]}/10</strong>
+                    htmlLeg += `<div class="flex items-center justify-between bg-premium-950/70 px-2.5 py-1.5 rounded border border-white/10 gap-1.5">
+                        <span class="flex items-center gap-1.5 text-gray-200 font-medium truncate">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+                            <span class="truncate">${c.name}</span>
+                        </span>
+                        <span class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" class="step-mini-btn" aria-label="Diminuisci ${c.name}" onclick="wheels.${key}.adjust(${i}, -1)">−</button>
+                            <strong class="text-white w-8 text-center">${scores[i]}/10</strong>
+                            <button type="button" class="step-mini-btn" aria-label="Aumenta ${c.name}" onclick="wheels.${key}.adjust(${i}, 1)">+</button>
+                        </span>
                     </div>`;
                     htmlHid += `<input type="hidden" name="${c.name}" value="${scores[i]}">`;
                 });
@@ -551,62 +646,216 @@
             }
 
             function draw() {
-                const w = canvas.width, h = canvas.height, cX = w/2, cY = h/2;
-                const step = (2 * Math.PI) / categories.length, startOffset = -Math.PI / 2;
-                ctx.clearRect(0, 0, w, h);
-                ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1;
+                configureHiDPI();
+                const step = (2 * Math.PI) / categories.length;
+                const startOffset = -Math.PI / 2;
+
+                // Sfondo bianco pulito dentro al canvas (ottimo anche per screenshot/salvataggio)
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+
+                // Base circolare leggerissima per staccare l'area interattiva
+                ctx.beginPath();
+                ctx.arc(cX, cY, maxRad, 0, 2 * Math.PI);
+                ctx.fillStyle = '#f8fafc';
+                ctx.fill();
+
+                // Cerchi concentrici (1..10)
                 for (let i = 1; i <= 10; i++) {
-                    ctx.beginPath(); ctx.arc(cX, cY, inRad + (maxRad - inRad) * (i / 10), 0, 2 * Math.PI); ctx.stroke();
+                    const r = inRad + (maxRad - inRad) * (i / 10);
+                    ctx.beginPath();
+                    ctx.arc(cX, cY, r, 0, 2 * Math.PI);
+                    ctx.strokeStyle = (i === 5 || i === 10) ? '#94a3b8' : '#e2e8f0';
+                    ctx.lineWidth = (i === 10) ? 2 : (i === 5 ? 1.4 : 1);
+                    ctx.stroke();
                 }
+
+                // Spicchi colorati compilati
                 for (let i = 0; i < categories.length; i++) {
-                    const sAngle = startOffset + i * step, eAngle = sAngle + step, mAngle = sAngle + step / 2, cat = categories[i];
+                    const sAngle = startOffset + i * step;
+                    const eAngle = sAngle + step;
+                    const mAngle = sAngle + step / 2;
+                    const cat = categories[i];
+
                     if (scores[i] > 0) {
                         const scRad = inRad + (maxRad - inRad) * (scores[i] / 10);
-                        ctx.fillStyle = `rgba(${cat.rgb}, 0.38)`;
-                        ctx.beginPath(); ctx.arc(cX, cY, scRad, sAngle, eAngle); ctx.arc(cX, cY, inRad, eAngle, sAngle, true); ctx.closePath(); ctx.fill();
-                        ctx.strokeStyle = cat.color; ctx.lineWidth = 2.5;
-                        ctx.beginPath(); ctx.arc(cX, cY, scRad, sAngle, eAngle); ctx.stroke();
-                        const nx = cX + (inRad + (scRad - inRad) / 2) * Math.cos(mAngle), ny = cY + (inRad + (scRad - inRad) / 2) * Math.sin(mAngle);
-                        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(nx, ny, 10, 0, 2 * Math.PI); ctx.fill();
-                        ctx.strokeStyle = cat.color; ctx.lineWidth = 2; ctx.stroke();
-                        ctx.fillStyle = cat.color; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                        ctx.fillText(scores[i], nx, ny);
+                        ctx.fillStyle = `rgba(${cat.rgb}, 0.28)`;
+                        ctx.beginPath();
+                        ctx.arc(cX, cY, scRad, sAngle, eAngle);
+                        ctx.arc(cX, cY, inRad, eAngle, sAngle, true);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        // Bordo esterno netto dello spicchio
+                        ctx.strokeStyle = cat.color;
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(cX, cY, scRad, sAngle, eAngle);
+                        ctx.stroke();
+
+                        // Bollino punteggio nitido
+                        const numRad = Math.max(inRad + 16, inRad + (scRad - inRad) * 0.58);
+                        const nx = cX + numRad * Math.cos(mAngle);
+                        const ny = cY + numRad * Math.sin(mAngle);
+                        ctx.save();
+                        ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+                        ctx.shadowBlur = 4;
+                        ctx.fillStyle = '#ffffff';
+                        ctx.beginPath();
+                        ctx.arc(nx, ny, 12.5, 0, 2 * Math.PI);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.strokeStyle = cat.color;
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#0f172a';
+                        ctx.font = '700 12px Inter, Arial, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(scores[i], nx, ny + 0.5);
                     }
                 }
-                ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+
+                // Raggi divisori tra gli spicchi
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1.4;
                 for (let i = 0; i < categories.length; i++) {
                     const ang = startOffset + i * step;
-                    ctx.beginPath(); ctx.moveTo(cX + inRad * Math.cos(ang), cY + inRad * Math.sin(ang));
-                    ctx.lineTo(cX + maxRad * Math.cos(ang), cY + maxRad * Math.sin(ang)); ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(cX + inRad * Math.cos(ang), cY + inRad * Math.sin(ang));
+                    ctx.lineTo(cX + maxRad * Math.cos(ang), cY + maxRad * Math.sin(ang));
+                    ctx.stroke();
                 }
-                ctx.beginPath(); ctx.arc(cX, cY, maxRad, 0, 2 * Math.PI); ctx.stroke();
-                ctx.beginPath(); ctx.arc(cX, cY, inRad, 0, 2 * Math.PI); ctx.fillStyle = '#050505'; ctx.fill(); ctx.stroke();
+
+                // Numeri guida scala (2, 4, 6, 8, 10) lungo l'asse verticale superiore
+                ctx.font = '600 10px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                [2, 4, 6, 8, 10].forEach(n => {
+                    const r = inRad + (maxRad - inRad) * (n / 10);
+                    const gy = cY - r;
+                    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+                    ctx.fillRect(cX - 9, gy - 6, 18, 12);
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillText(n, cX, gy + 0.5);
+                });
+
+                // Cerchio centrale elegante blu navy/oro
+                ctx.beginPath();
+                ctx.arc(cX, cY, inRad, 0, 2 * Math.PI);
+                ctx.fillStyle = '#0f172a';
+                ctx.fill();
+                ctx.strokeStyle = '#C5A059';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#E5D0A1';
+                ctx.font = '700 10px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('0–10', cX, cY + 0.5);
+
+                // Etichette ad alto contrasto attorno alla ruota (zero sovrapposizioni)
+                const isDense = categories.length > 8;
+                const fontSize = isDense ? 12 : 12.5;
+                const lineH = fontSize + 3.5;
 
                 for (let i = 0; i < categories.length; i++) {
-                    const cat = categories[i], mAngle = startOffset + i * step + step / 2, lRad = maxRad + 48;
-                    const lx = cX + lRad * Math.cos(mAngle), ly = cY + lRad * Math.sin(mAngle);
-                    ctx.font = 'bold 9.5px Inter';
-                    const tW = ctx.measureText(cat.name).width, bW = tW + 16, bH = 20;
-                    drawRoundedRect(ctx, lx - bW / 2, ly - bH / 2, bW, bH, 4, cat.color);
-                    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                    ctx.fillText(cat.name, lx, ly);
+                    const cat = categories[i];
+                    const mAngle = startOffset + i * step + step / 2;
+                    const lines = cat.lines || [cat.name];
+
+                    // Trattino guida sottile dal bordo esterno verso il badge
+                    const p1x = cX + (maxRad + 3) * Math.cos(mAngle);
+                    const p1y = cY + (maxRad + 3) * Math.sin(mAngle);
+                    const lx = cX + lRadX * Math.cos(mAngle);
+                    const ly = cY + lRadY * Math.sin(mAngle);
+
+                    ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
+                    let maxTextW = 0;
+                    lines.forEach(l => {
+                        const w = ctx.measureText(l).width;
+                        if (w > maxTextW) maxTextW = w;
+                    });
+
+                    const padX = 11;
+                    const padY = 7;
+                    const bW = maxTextW + padX * 2 + 7; // spazio per la barra colorata a sinistra
+                    const bH = lines.length * lineH + padY * 2 - 2;
+
+                    // Clamp nei margini del canvas così nessun titolo esce mai dai bordi
+                    let bx = lx - bW / 2;
+                    let by = ly - bH / 2;
+                    const edgePad = 8;
+                    if (bx < edgePad) bx = edgePad;
+                    if (bx + bW > W - edgePad) bx = W - edgePad - bW;
+                    if (by < edgePad) by = edgePad;
+                    if (by + bH > H - edgePad) by = H - edgePad - bH;
+
+                    const badgeCenterX = bx + bW / 2;
+                    const badgeCenterY = by + bH / 2;
+
+                    // Linea di collegamento tra spicchio e titolo
+                    ctx.beginPath();
+                    ctx.moveTo(p1x, p1y);
+                    ctx.lineTo(badgeCenterX, badgeCenterY);
+                    ctx.strokeStyle = `rgba(${cat.rgb}, 0.45)`;
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    // Riquadro bianco con ombra leggera e bordo colorato
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowOffsetY = 2;
+                    drawRoundedRectPath(ctx, bx, by, bW, bH, 7);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.restore();
+
+                    drawRoundedRectPath(ctx, bx, by, bW, bH, 7);
+                    ctx.strokeStyle = cat.color;
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    // Barra verticale colorata sul lato sinistro del badge
+                    drawRoundedRectPath(ctx, bx + 4, by + 4, 4, bH - 8, 2);
+                    ctx.fillStyle = cat.color;
+                    ctx.fill();
+
+                    // Testo scuro ad altissimo contrasto
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = `700 ${fontSize}px Inter, Arial, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const textCenterX = bx + 5 + (bW - 5) / 2;
+                    const startTextY = by + bH / 2 - ((lines.length - 1) * lineH) / 2;
+                    lines.forEach((line, idx) => {
+                        ctx.fillText(line, textCenterX, startTextY + idx * lineH + 0.5);
+                    });
                 }
+
                 aggiornaLegendaLive();
             }
 
             const handleInter = (e) => {
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width, scaleY = canvas.height / rect.height;
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                const x = (clientX - rect.left) * scaleX - canvas.width / 2;
-                const y = (clientY - rect.top) * scaleY - canvas.height / 2;
+                const point = e.touches && e.touches.length ? e.touches[0] : e;
+                const x = ((point.clientX - rect.left) / rect.width) * W - cX;
+                const y = ((point.clientY - rect.top) / rect.height) * H - cY;
                 const dist = Math.sqrt(x * x + y * y);
-                if (dist <= maxRad + 25) {
+
+                if (dist <= maxRad + 28) {
                     let angle = Math.atan2(y, x) - (-Math.PI / 2);
                     if (angle < 0) angle += 2 * Math.PI;
                     const sIdx = Math.floor(angle / ((2 * Math.PI) / categories.length)) % categories.length;
-                    scores[sIdx] = Math.max(0, Math.min(10, Math.round(((dist - inRad) / (maxRad - inRad)) * 10)));
+                    if (dist <= inRad) {
+                        scores[sIdx] = 0;
+                    } else {
+                        scores[sIdx] = Math.max(1, Math.min(10, Math.round(((dist - inRad) / (maxRad - inRad)) * 10)));
+                    }
                     draw();
                 }
             };
@@ -614,14 +863,33 @@
             canvas.addEventListener('mousedown', (e) => { isDragging = true; handleInter(e); });
             canvas.addEventListener('mousemove', (e) => { if (isDragging) handleInter(e); });
             window.addEventListener('mouseup', () => { isDragging = false; });
-            canvas.addEventListener('touchstart', (e) => { isDragging = true; handleInter(e); }, { passive: true });
-            canvas.addEventListener('touchmove', (e) => { if (isDragging) handleInter(e); }, { passive: true });
+
+            canvas.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                e.preventDefault();
+                handleInter(e);
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    e.preventDefault();
+                    handleInter(e);
+                }
+            }, { passive: false });
+
             window.addEventListener('touchend', () => { isDragging = false; });
 
             draw();
             return {
                 getScores: () => scores,
-                reset: () => { scores = Array(categories.length).fill(0); draw(); }
+                adjust: (idx, delta) => {
+                    scores[idx] = Math.max(0, Math.min(10, scores[idx] + delta));
+                    draw();
+                },
+                reset: () => {
+                    scores = Array(categories.length).fill(0);
+                    draw();
+                }
             };
         }
 
@@ -631,31 +899,45 @@
                 canvasId: 'wheelCanvasVita',
                 subject: '🎯 Nuovo Lead: Ruota della Vita',
                 cats: [
-                    { name: "AMBIENTE", color: "#c5a059", rgb: "197, 160, 89" }, { name: "CRESCITA", color: "#34a853", rgb: "52, 168, 83" },
-                    { name: "EMOZIONI", color: "#fbbc04", rgb: "251, 188, 4" }, { name: "FAMIGLIA", color: "#ea4335", rgb: "234, 67, 53" },
-                    { name: "FINANZE", color: "#a29bfe", rgb: "162, 155, 254" }, { name: "LAVORO", color: "#46bdc6", rgb: "70, 189, 198" },
-                    { name: "MISSIONE", color: "#ff8343", rgb: "255, 131, 67" }, { name: "SALUTE", color: "#2ecc71", rgb: "46, 204, 113" },
-                    { name: "SVAGO", color: "#9e9e9e", rgb: "158, 158, 158" }, { name: "SOCIALE", color: "#03a9f4", rgb: "3, 169, 244" }, { name: "AMORE", color: "#e91e63", rgb: "233, 30, 99" }
+                    { name: "AMBIENTE", color: "#b88d3a", rgb: "184, 141, 58" },
+                    { name: "CRESCITA", color: "#2e8b47", rgb: "46, 139, 71" },
+                    { name: "EMOZIONI", color: "#d99800", rgb: "217, 152, 0" },
+                    { name: "FAMIGLIA", color: "#dc3528", rgb: "220, 53, 40" },
+                    { name: "FINANZE", color: "#6c5ce7", rgb: "108, 92, 231" },
+                    { name: "LAVORO", color: "#008b94", rgb: "0, 139, 148" },
+                    { name: "MISSIONE", color: "#e66424", rgb: "230, 100, 36" },
+                    { name: "SALUTE", color: "#1fa85b", rgb: "31, 168, 91" },
+                    { name: "SVAGO", color: "#64748b", rgb: "100, 116, 139" },
+                    { name: "SOCIALE", color: "#0284c7", rgb: "2, 132, 199" },
+                    { name: "AMORE", color: "#db2777", rgb: "219, 39, 119" }
                 ]
             },
             atleta: {
                 canvasId: 'wheelCanvasAtleta',
                 subject: '🏃 Nuovo Lead: Ruota dell\'Atleta',
                 cats: [
-                    { name: "TECNICA", color: "#e53935", rgb: "229, 57, 53" }, { name: "TATTICA", color: "#3949ab", rgb: "57, 73, 171" },
-                    { name: "PREP. FISICA", color: "#00897b", rgb: "0, 137, 123" }, { name: "RECUPERO", color: "#8e24aa", rgb: "142, 36, 170" },
-                    { name: "ALIMENTAZIONE", color: "#43a047", rgb: "67, 160, 71" }, { name: "FOCUS", color: "#d81b60", rgb: "216, 27, 96" },
-                    { name: "MOTIVAZIONE", color: "#fb8c00", rgb: "251, 140, 0" }, { name: "VITA PRIVATA", color: "#00acc1", rgb: "0, 172, 193" }
+                    { name: "TECNICA", color: "#e53935", rgb: "229, 57, 53" },
+                    { name: "TATTICA", color: "#3949ab", rgb: "57, 73, 171" },
+                    { name: "PREP. FISICA", lines: ["PREP.", "FISICA"], color: "#00897b", rgb: "0, 137, 123" },
+                    { name: "RECUPERO", color: "#8e24aa", rgb: "142, 36, 170" },
+                    { name: "ALIMENTAZIONE", color: "#2e7d32", rgb: "46, 125, 50" },
+                    { name: "FOCUS", color: "#d81b60", rgb: "216, 27, 96" },
+                    { name: "MOTIVAZIONE", color: "#e67700", rgb: "230, 119, 0" },
+                    { name: "VITA PRIVATA", lines: ["VITA", "PRIVATA"], color: "#00838f", rgb: "0, 131, 143" }
                 ]
             },
             manager: {
                 canvasId: 'wheelCanvasManager',
                 subject: '👔 Nuovo Lead: Ruota del Manager',
                 cats: [
-                    { name: "LEADERSHIP", color: "#e53935", rgb: "229, 57, 53" }, { name: "STRATEGIA", color: "#3949ab", rgb: "57, 73, 171" },
-                    { name: "TEAM", color: "#00897b", rgb: "0, 137, 123" }, { name: "PROBLEM SOLVING", color: "#8e24aa", rgb: "142, 36, 170" },
-                    { name: "TIME MGMT", color: "#43a047", rgb: "67, 160, 71" }, { name: "NEGOZIAZIONE", color: "#d81b60", rgb: "216, 27, 96" },
-                    { name: "INT. EMOTIVA", color: "#fb8c00", rgb: "251, 140, 0" }, { name: "STRESS MGMT", color: "#00acc1", rgb: "0, 172, 193" }
+                    { name: "LEADERSHIP", color: "#e53935", rgb: "229, 57, 53" },
+                    { name: "STRATEGIA", color: "#3949ab", rgb: "57, 73, 171" },
+                    { name: "TEAM", color: "#00897b", rgb: "0, 137, 123" },
+                    { name: "PROBLEM SOLVING", lines: ["PROBLEM", "SOLVING"], color: "#8e24aa", rgb: "142, 36, 170" },
+                    { name: "TIME MGMT", lines: ["TIME", "MGMT"], color: "#2e7d32", rgb: "46, 125, 50" },
+                    { name: "NEGOZIAZIONE", color: "#d81b60", rgb: "216, 27, 96" },
+                    { name: "INT. EMOTIVA", lines: ["INT.", "EMOTIVA"], color: "#e67700", rgb: "230, 119, 0" },
+                    { name: "STRESS MGMT", lines: ["STRESS", "MGMT"], color: "#00838f", rgb: "0, 131, 143" }
                 ]
             }
         };
@@ -663,11 +945,33 @@
         function avviaTest(id) {
             document.getElementById('meta-assessment').classList.add('hidden-step');
             document.getElementById('hub-header').classList.add('hidden-step');
-            if (id === 'ruota-vita') { document.getElementById('ruota-vita-app').classList.remove('hidden-step'); if(!wheels.vita) wheels.vita = createInteractiveWheel('vita', wheelConfigs.vita.canvasId, wheelConfigs.vita.cats); }
-            else if (id === 'ruota-atleta') { document.getElementById('ruota-atleta-app').classList.remove('hidden-step'); if(!wheels.atleta) wheels.atleta = createInteractiveWheel('atleta', wheelConfigs.atleta.canvasId, wheelConfigs.atleta.cats); }
-            else if (id === 'ruota-manager') { document.getElementById('ruota-manager-app').classList.remove('hidden-step'); if(!wheels.manager) wheels.manager = createInteractiveWheel('manager', wheelConfigs.manager.canvasId, wheelConfigs.manager.cats); }
-            else if (id === 'one-profile') { document.getElementById('one-profile-app').classList.remove('hidden-step'); caricaDomandaOne(); }
-            else if (id === 'burnout') { document.getElementById('burnout-app').classList.remove('hidden-step'); caricaDomandaBurnout(); }
+            if (id === 'ruota-vita') {
+                document.getElementById('ruota-vita-app').classList.remove('hidden-step');
+                if (!wheels.vita) wheels.vita = createInteractiveWheel('vita', wheelConfigs.vita.canvasId, wheelConfigs.vita.cats);
+            } else if (id === 'ruota-atleta') {
+                document.getElementById('ruota-atleta-app').classList.remove('hidden-step');
+                if (!wheels.atleta) wheels.atleta = createInteractiveWheel('atleta', wheelConfigs.atleta.canvasId, wheelConfigs.atleta.cats);
+            } else if (id === 'ruota-manager') {
+                document.getElementById('ruota-manager-app').classList.remove('hidden-step');
+                if (!wheels.manager) wheels.manager = createInteractiveWheel('manager', wheelConfigs.manager.canvasId, wheelConfigs.manager.cats);
+            } else if (id === 'one-profile') {
+                document.getElementById('one-profile-app').classList.remove('hidden-step');
+                step_one = 0;
+                punteggi_one = { Drive:0, Logica:0, Empatia:0, Visione:0, Stabilita:0, Social:0 };
+                document.getElementById("step-observe").classList.remove("hidden-step");
+                document.getElementById("step-lead").classList.add("hidden-step");
+                document.getElementById("step-result").classList.add("hidden-step");
+                caricaDomandaOne();
+            } else if (id === 'burnout') {
+                document.getElementById('burnout-app').classList.remove('hidden-step');
+                step_burnout = 0;
+                punteggi_burnout = { Esaurimento: 0, Distacco: 0, Realizzazione: 0 };
+                document.getElementById("burnout-observe").classList.remove("hidden-step");
+                document.getElementById("burnout-lead").classList.add("hidden-step");
+                document.getElementById("burnout-result").classList.add("hidden-step");
+                caricaDomandaBurnout();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function tornaIndietro() {
@@ -677,6 +981,7 @@
             if (window.history && window.history.replaceState) {
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function gestisciSubmitRuota(key) {
@@ -699,6 +1004,7 @@
             {cat:"Social", q:"Quanto è vitale per te il contatto costante con le persone?"}
         ];
         let step_one = 0, scelta_one = null, punteggi_one = { Drive:0, Logica:0, Empatia:0, Visione:0, Stabilita:0, Social:0 };
+        let chartOneInstance = null;
 
         function caricaDomandaOne() {
             scelta_one = null;
@@ -742,10 +1048,34 @@
         }
 
         window.creaGraficoOne = function() {
-            new Chart(document.getElementById("grafico-one").getContext("2d"), {
+            if (chartOneInstance) chartOneInstance.destroy();
+            chartOneInstance = new Chart(document.getElementById("grafico-one").getContext("2d"), {
                 type: "radar",
-                data: { labels: ["Drive", "Logica", "Empatia", "Visione", "Stabilità", "Social"], datasets: [{ data: [punteggi_one.Drive, punteggi_one.Logica, punteggi_one.Empatia, punteggi_one.Visione, punteggi_one.Stabilita, punteggi_one.Social], backgroundColor: "rgba(229, 208, 161, 0.3)", borderColor: '#E5D0A1', borderWidth: 2, pointBackgroundColor: "#fff" }] },
-                options: { scales: { r: { grid: { color: "rgba(255,255,255,0.1)" }, pointLabels: { color: "#E5D0A1", font: { size: 12, family: "'Inter', sans-serif" } }, ticks: { display: false }, min: 0, max: 30 } }, plugins: { legend: { display: false } } }
+                data: {
+                    labels: ["Drive", "Logica", "Empatia", "Visione", "Stabilità", "Social"],
+                    datasets: [{
+                        data: [punteggi_one.Drive, punteggi_one.Logica, punteggi_one.Empatia, punteggi_one.Visione, punteggi_one.Stabilita, punteggi_one.Social],
+                        backgroundColor: "rgba(181, 146, 76, 0.28)",
+                        borderColor: '#0f172a',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: "#C5A059",
+                        pointBorderColor: "#0f172a",
+                        pointRadius: 4
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            grid: { color: "#cbd5e1" },
+                            angleLines: { color: "#cbd5e1" },
+                            pointLabels: { color: "#0f172a", font: { size: 13, weight: 'bold', family: "'Inter', sans-serif" } },
+                            ticks: { display: false },
+                            min: 0,
+                            max: 30
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
             });
         };
 
@@ -759,6 +1089,7 @@
             { cat: "Realizzazione", q: "Ti senti gratificato e stimolato dai traguardi che raggiungi?" }
         ];
         let step_burnout = 0, scelta_burnout = null, punteggi_burnout = { Esaurimento: 0, Distacco: 0, Realizzazione: 0 };
+        let chartBurnoutInstance = null;
 
         function caricaDomandaBurnout() {
             scelta_burnout = null;
@@ -802,13 +1133,26 @@
         }
 
         window.creaGraficoBurnout = function() {
-            new Chart(document.getElementById("grafico-burnout").getContext("2d"), {
+            if (chartBurnoutInstance) chartBurnoutInstance.destroy();
+            chartBurnoutInstance = new Chart(document.getElementById("grafico-burnout").getContext("2d"), {
                 type: "bar",
                 data: {
                     labels: ["Affaticamento", "Distacco Emotivo", "Efficacia Percepita"],
-                    datasets: [{ data: [punteggi_burnout.Esaurimento, punteggi_burnout.Distacco, punteggi_burnout.Realizzazione], backgroundColor: ["rgba(231, 76, 60, 0.6)", "rgba(241, 196, 15, 0.6)", "rgba(46, 204, 113, 0.6)"], borderColor: ["#e74c3c", "#f1c40f", "#2ecc71"], borderWidth: 2 }]
+                    datasets: [{
+                        data: [punteggi_burnout.Esaurimento, punteggi_burnout.Distacco, punteggi_burnout.Realizzazione],
+                        backgroundColor: ["rgba(220, 53, 40, 0.78)", "rgba(230, 145, 0, 0.78)", "rgba(31, 168, 91, 0.78)"],
+                        borderColor: ["#dc3528", "#d98200", "#1fa85b"],
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
                 },
-                options: { scales: { y: { grid: { color: "rgba(255,255,255,0.1)" }, ticks: { color: "#fff" }, min: 0, max: 8 }, x: { grid: { display: false }, ticks: { color: "#E5D0A1", font: { family: "'Inter', sans-serif" } } } }, plugins: { legend: { display: false } } }
+                options: {
+                    scales: {
+                        y: { grid: { color: "#e2e8f0" }, ticks: { color: "#334155", font: { weight: '600' } }, min: 0, max: 8 },
+                        x: { grid: { display: false }, ticks: { color: "#0f172a", font: { size: 12, weight: 'bold', family: "'Inter', sans-serif" } } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
             });
         };
 
