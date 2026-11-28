@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://claudiocarlucciocoaching.com/one-profile.html">
     <meta property="og:title" content="O.N.E. Profile — Mappa i 6 Driver della Tua Performance">
-    <meta property="og:description" content="2 minuti, 12 indicatori, 1 mappa radar immediata su Drive, Logica, Empatia, Visione, Stabilità e Social. Accesso gratuito per i lettori della Newsletter.">
+    <meta property="og:description" content="2 minuti, 12 indicatori, 1 mappa radar immediata su Drive, Logica, Empatia, Visione, Stabilità e Social con sessione di restituzione gratuita.">
     <meta property="og:image" content="https://claudiocarlucciocoaching.com/sfondo-brand.jpg">
 
     <link rel="icon" type="image/png" href="logo-claudio.png">
@@ -51,7 +51,7 @@
 
         .nascosto { display: none !important; }
 
-        /* Minimal Funnel Header (zero link distrattivi) */
+        /* Minimal Funnel Header */
         .funnel-header {
             width: 100%;
             padding: 16px 24px;
@@ -68,9 +68,7 @@
             margin: 0 auto;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .brand-lockup {
@@ -100,21 +98,6 @@
         .brand-lockup span em {
             font-style: normal;
             color: var(--gold);
-        }
-
-        .linkedin-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 13px;
-            border-radius: 999px;
-            background: rgba(223, 195, 131, 0.12);
-            border: 1px solid rgba(223, 195, 131, 0.4);
-            color: var(--gold-bright);
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.6px;
         }
 
         main {
@@ -245,19 +228,20 @@
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 16px 32px;
+            padding: 16px 28px;
             background: linear-gradient(135deg, #F3E5AB 0%, #DFC383 50%, #B5924C 100%);
             color: #0b1524;
             border: none;
             border-radius: 10px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.8px;
+            letter-spacing: 1.5px;
             cursor: pointer;
             text-decoration: none;
             box-shadow: 0 12px 28px rgba(223, 195, 131, 0.3);
             transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            text-align: center;
         }
 
         .btn-gold:hover:not(:disabled) {
@@ -520,7 +504,7 @@
         }
 
         /* =========================================
-           STEP 4: REPORT RADAR + DEBRIEF DINAMICO
+           STEP 4: REPORT RADAR + BOX RESTITUZIONE GRATUITA
         ========================================= */
         .report-head {
             display: flex;
@@ -542,10 +526,10 @@
 
         .report-grid {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
+            grid-template-columns: 1.1fr 1fr;
             gap: 24px;
-            align-items: start;
-            margin-bottom: 26px;
+            align-items: stretch;
+            margin-bottom: 24px;
         }
 
         /* Cornice Bianca ad Alto Contrasto per il Radar */
@@ -556,6 +540,9 @@
             padding: 18px 14px;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .radar-white-card span {
@@ -568,53 +555,62 @@
             margin-bottom: 8px;
         }
 
-        .insights-col {
+        /* Box Restituzione Gratuita affiancato al Radar */
+        .debrief-cta-box {
+            background: linear-gradient(155deg, rgba(223, 195, 131, 0.14) 0%, rgba(9, 18, 32, 0.90) 100%);
+            border: 1px solid rgba(223, 195, 131, 0.45);
+            border-radius: 16px;
+            padding: 28px 24px;
+            text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            justify-content: center;
+            align-items: center;
         }
 
-        .insight-box {
-            background: rgba(9, 18, 32, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-left: 3.5px solid var(--gold);
-            border-radius: 12px;
-            padding: 16px 18px;
-        }
-
-        .insight-box.latent { border-left-color: #38bdf8; }
-
-        .insight-tag {
+        .free-pill {
+            display: inline-block;
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.6px;
-            color: var(--gold);
-            display: block;
-            margin-bottom: 5px;
+            letter-spacing: 1.8px;
+            color: #0b1524;
+            background: var(--gold-bright);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
         }
 
-        .insight-box.latent .insight-tag { color: #7dd3fc; }
-
-        .insight-box h3 {
+        .debrief-cta-box h3 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 18px;
-            margin: 0 0 6px 0;
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 0 0 12px 0;
             color: #fff;
         }
 
-        .insight-box p {
-            margin: 0;
-            font-size: 12.5px;
+        .debrief-cta-box p {
+            margin: 0 0 22px 0;
+            font-size: 13.5px;
             color: #cbd5e1;
-            line-height: 1.55;
+            line-height: 1.65;
+        }
+
+        .debrief-cta-box p strong {
+            color: var(--gold-bright);
+        }
+
+        .debrief-note {
+            display: block;
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
         .scores-mini-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-bottom: 26px;
         }
 
         .score-tile {
@@ -637,29 +633,6 @@
         .score-tile strong {
             font-size: 18px;
             color: var(--gold-bright);
-        }
-
-        .debrief-cta-box {
-            background: linear-gradient(135deg, rgba(223, 195, 131, 0.12) 0%, rgba(9, 18, 32, 0.85) 100%);
-            border: 1px solid rgba(223, 195, 131, 0.4);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-        }
-
-        .debrief-cta-box h3 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 21px;
-            margin: 0 0 8px 0;
-            color: #fff;
-        }
-
-        .debrief-cta-box p {
-            max-width: 560px;
-            margin: 0 auto 18px auto;
-            font-size: 13px;
-            color: #cbd5e1;
-            line-height: 1.6;
         }
 
         footer {
@@ -689,7 +662,8 @@
         @media print {
             body { background: #fff !important; color: #0f172a !important; }
             .funnel-header, .no-print, .debrief-cta-box, footer { display: none !important; }
-            .main-card, .insight-box, .score-tile {
+            .report-grid { grid-template-columns: 1fr !important; max-width: 480px; margin: 0 auto 20px auto; }
+            .main-card, .score-tile {
                 background: #fff !important;
                 color: #0f172a !important;
                 border: 1px solid #cbd5e1 !important;
@@ -712,10 +686,6 @@
                 <img src="logo-claudio.png" alt="Claudio Carluccio Coaching">
                 <span>CLAUDIO <em>CARLUCCIO</em></span>
             </a>
-            <span class="linkedin-badge">
-                <i data-lucide="sparkles" style="width:13px;height:13px;"></i>
-                Accesso Dedicato • Newsletter LinkedIn
-            </span>
         </div>
     </header>
 
@@ -748,7 +718,7 @@
                     <div class="one-step-box">
                         <span class="one-letter">E.</span>
                         <strong>Evolve</strong>
-                        <p>Ricevi una chiave di lettura iniziale e, se lo desideri, approfondisci la mappa in una sessione di restituzione.</p>
+                        <p>Approfondisci la tua mappa in una sessione gratuita di restituzione strategica di 30 minuti.</p>
                     </div>
                 </div>
 
@@ -822,7 +792,7 @@
         </section>
 
         <!-- ==========================================================
-             FASE 3: SBLOCCO MAPPA & INVIO LEAD
+             FASE 3: SBLOCCO REPORT (LEAD GATE)
         ========================================================== -->
         <section id="step-lead" class="main-card nascosto">
             <div class="card-body">
@@ -830,7 +800,7 @@
                     <span class="eyebrow">Elaborazione Completata • 12 / 12</span>
                     <h2>La tua Mappa O.N.E. è pronta</h2>
                     <p>
-                        Inserisci i tuoi recapiti per sbloccare subito il <strong>Grafico Radar ad alto contrasto</strong>, scoprire il tuo <strong>Driver Dominante</strong> e ricevere la tua analisi.
+                        Inserisci i tuoi recapiti per sbloccare subito il <strong>Grafico Radar ad alto contrasto</strong> e accedere alla tua <strong>sessione di restituzione gratuita</strong>.
                     </p>
 
                     <form id="one-lead-form" action="https://formsubmit.co/claudiocarlucciocoaching@gmail.com" method="POST" target="hidden_one_iframe" onsubmit="return inviaESblocca()">
@@ -861,7 +831,7 @@
         </section>
 
         <!-- ==========================================================
-             FASE 4: REPORT RADAR + INSIGHT PERSONALIZZATO
+             FASE 4: REPORT RADAR + BOX RESTITUZIONE GRATUITA
         ========================================================== -->
         <section id="step-result" class="main-card nascosto">
             <div class="card-body">
@@ -882,32 +852,20 @@
                         <canvas id="oneRadarCanvas"></canvas>
                     </div>
 
-                    <div class="insights-col">
-                        <div class="insight-box">
-                            <span class="insight-tag">★ Leva Dominante</span>
-                            <h3 id="dom-title">—</h3>
-                            <p id="dom-text"></p>
-                        </div>
-
-                        <div class="insight-box latent">
-                            <span class="insight-tag">◎ Area di Osservazione & Domanda Coaching</span>
-                            <h3 id="lat-title">—</h3>
-                            <p id="lat-text"></p>
-                        </div>
+                    <div class="debrief-cta-box no-print">
+                        <span class="free-pill">Restituzione 100% Gratuita • 30 Min</span>
+                        <h3>Vuoi leggere cosa si nasconde dietro questi picchi e avvallamenti?</h3>
+                        <p>
+                            Un grafico fotografa il presente, ma è nelle connessioni tra i tuoi 6 driver che si nascondono gli automatismi sotto pressione. Prenota la tua <strong>sessione di restituzione gratuita di 30 minuti</strong> per leggere insieme il tuo O.N.E. Profile.
+                        </p>
+                        <a href="contatti.html" class="btn-gold" style="width:100%;">
+                            Prenota la Restituzione Gratuita →
+                        </a>
+                        <span class="debrief-note">Online (Video Call) • Nessun impegno vincolante</span>
                     </div>
                 </div>
 
                 <div id="scores-summary-grid" class="scores-mini-grid"></div>
-
-                <div class="debrief-cta-box no-print">
-                    <h3>Vuoi leggere cosa si nasconde dietro questi picchi e avvallamenti?</h3>
-                    <p>
-                        Un grafico fotografa il presente, ma è nelle connessioni tra i tuoi 6 driver che si nascondono gli automatismi sotto pressione. Prenota una <strong>Call Conoscitiva gratuita di 30 minuti</strong> per fare insieme la restituzione strategica del tuo O.N.E. Profile.
-                    </p>
-                    <a href="contatti.html" class="btn-gold">
-                        Prenota la Tua Sessione di Restituzione →
-                    </a>
-                </div>
             </div>
         </section>
 
@@ -943,33 +901,6 @@
         Visione: "Visione",
         Stabilita: "Stabilità",
         Social: "Social"
-    };
-
-    const driverInsights = {
-        Drive: {
-            dom: "La tua forza motrice è la spinta al risultato: ti accendi davanti alle sfide, alzi l'asticella e tolleri male la stagnazione. Sotto pressione il rischio principale è bruciare energie o correre senza verificare se l'obiettivo è ancora allineato ai tuoi valori.",
-            lat: "Un punteggio più contenuto sul Drive indica spesso una fase di transizione o un obiettivo che non senti davvero tuo. Domanda su cui riflettere: quale traguardo, nei prossimi 90 giorni, varrebbe davvero il tuo impegno senza doverlo forzare?"
-        },
-        Logica: {
-            dom: "Affronti la complessità con metodo, lucidità e orientamento ai fatti: sei un punto fermo quando gli altri reagiscono d'impulso. Attenzione solo a non restare bloccato nella ricerca del dato perfetto quando serve decidere nell'incertezza.",
-            lat: "Tendi a muoverti più su intuizione, valori o slancio che su criteri analitici rigidi. Domanda su cui riflettere: quale singolo dato oggettivo, se lo misurassi da domani, toglierebbe subito rumore mentale a una tua decisione attuale?"
-        },
-        Empatia: {
-            dom: "Leggi le persone e il clima emotivo prima ancora che parlino: è una leva potentissima nella leadership, nella negoziazione e nelle relazioni. La sfida è proteggere i tuoi confini per non farti carico delle tensioni altrui.",
-            lat: "Mantieni un buon distacco emotivo che ti aiuta a restare focalizzato sul compito. Domanda su cui riflettere: cosa potresti scoprire se, nella prossima conversazione delicata, dedicassi i primi 5 minuti solo ad ascoltare ciò che l'altro non sta dicendo?"
-        },
-        Visione: {
-            dom: "Il tuo sguardo va naturalmente oltre il presente: cogli opportunità, connessioni e scenari futuri prima degli altri. Il punto di equilibrio è tradurre le intuizioni in passi concreti e sostenibili prima di passare all'idea successiva.",
-            lat: "Sei ancorato alla concretezza e al 'qui e ora', una grande risorsa operativa. Domanda su cui riflettere: se togliessi per un'ora tutte le urgenze di questa settimana, verso quale direzione vorresti portare il tuo lavoro tra 12 mesi?"
-        },
-        Stabilita: {
-            dom: "Costruisci solidità, affidabilità e continuità: sai creare sistemi che reggono nel tempo e proteggono dalle crisi improvvise. La tua leva evolutiva è distinguere quando la prudenza ti tutela e quando invece ti trattiene dal salto successivo.",
-            lat: "Ti muovi bene nel cambiamento e non hai bisogno di binari rigidi per agire. Domanda su cui riflettere: quale piccola routine fissa, se introdotta stabilmente, moltiplicherebbe la tua serenità e la qualità delle tue performance?"
-        },
-        Social: {
-            dom: "Il contatto umano, lo scambio e il lavoro di squadra sono il tuo carburante: generi alleanze e coinvolgi facilmente chi ti circonda. Ricorda di ritagliarti spazi di silenzio strategico per ascoltare anche la tua voce interiore.",
-            lat: "Lavori con grande autonomia e ti ricarichi nello spazio individuale, senza dipendere dal consenso del gruppo. Domanda su cui riflettere: quale alleanza o confronto mirato potrebbe accelerare un risultato che oggi stai portando avanti da solo?"
-        }
     };
 
     let currentIndex = 0;
@@ -1070,15 +1001,6 @@
         document.getElementById('report-user-title').innerText = nome ? `O.N.E. Profile di ${nome}` : 'La Tua Mappa O.N.E.';
 
         const keys = Object.keys(computedScores);
-        const sorted = [...keys].sort((a, b) => computedScores[b] - computedScores[a]);
-        const domKey = sorted[0];
-        const latKey = sorted[sorted.length - 1];
-
-        document.getElementById('dom-title').innerText = `${axisLabels[domKey]} (${computedScores[domKey]}/30)`;
-        document.getElementById('dom-text').innerText = driverInsights[domKey].dom;
-
-        document.getElementById('lat-title').innerText = `${axisLabels[latKey]} (${computedScores[latKey]}/30)`;
-        document.getElementById('lat-text').innerText = driverInsights[latKey].lat;
 
         document.getElementById('scores-summary-grid').innerHTML = keys.map(k => `
             <div class="score-tile">
