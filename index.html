@@ -121,15 +121,15 @@
         <div id="news-list" class="p-6 space-y-4 overflow-y-auto flex-grow">
             <article class="news-item-card border-[#0A66C2]/50" data-cat="protocolli">
                 <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0A66C2]/25 text-[#70b5f9] font-bold">Newsletter LinkedIn</span>
+                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0A66C2]/25 text-[#70b5f9] font-bold">Newsletter • Articolo 4</span>
                     <span class="text-[11px] text-gray-400">Dicembre 2026</span>
                 </div>
-                <h3 class="font-serif text-base font-bold text-white mb-1.5">Rivista O.N.E. — Prima Uscita Online</h3>
+                <h3 class="font-serif text-base font-bold text-white mb-1.5">Rivista O.N.E. — Numero 04 Online</h3>
                 <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    "Cos'è davvero il coaching (e cosa non è)": leggi il primo numero su LinkedIn e iscriviti per ricevere i prossimi approfondimenti.
+                    "N — Navigate: come gestire pressione, energia e Flow (senza andare in blocco o in stanca)". Leggi il quarto numero su LinkedIn e iscriviti alla rivista.
                 </p>
-                <a href="https://www.linkedin.com/pulse/cos%C3%A8-davvero-il-coaching-e-cosa-non-%C3%A8-presente-futuro-carluccio-c4wve/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#70b5f9] hover:underline">
-                    Leggi su LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <a href="https://www.linkedin.com/in/claudiocarlucciocoaching/recent-activity/articles/" target="_blank" rel="noopener" class="js-rivista-latest inline-flex items-center gap-1.5 text-xs font-semibold text-[#70b5f9] hover:underline">
+                    Leggi l'Articolo 4 su LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
             </article>
 
@@ -423,7 +423,7 @@
                     <p class="text-gray-400 text-sm font-light">Approfondimenti, articoli e pillole video per capire il mio modo di pensare prima ancora di parlarci.</p>
                 </div>
 
-                <!-- Blocco A: Rivista O.N.E. & Profilo LinkedIn -->
+                <!-- Blocco A: Rivista O.N.E. (Articolo 4) & Profilo LinkedIn -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
                     <div class="lg:col-span-7 lux-card p-7 md:p-8 border-l-4 border-l-[#0A66C2] flex flex-col justify-between">
                         <div>
@@ -432,16 +432,16 @@
                             </div>
                             <h3 class="font-serif text-2xl font-bold text-white mb-3">Segui la Rivista O.N.E. su LinkedIn</h3>
                             <p class="text-gray-300 text-sm font-light leading-relaxed mb-4">
-                                Uno spazio editoriale dedicato al coaching autentico, alla lucidità decisionale e agli strumenti pratici di crescita personale — senza slogan motivazionali.
+                                Uno spazio editoriale dedicato al coaching autentico, alle abitudini, alle neuroscienze applicate e alla lucidità decisionale — senza slogan motivazionali.
                             </p>
                             <div class="bg-black/30 border border-white/10 rounded-xl p-4 mb-6">
-                                <span class="text-[10px] uppercase tracking-widest text-premium-champagne font-bold block mb-1">In evidenza • Numero 01</span>
-                                <p class="text-sm text-white font-medium mb-0">“Cos'è davvero il coaching (e cosa non è): presente e futuro”</p>
+                                <span class="text-[10px] uppercase tracking-widest text-premium-champagne font-bold block mb-1">Ultimo Uscito • Articolo 04</span>
+                                <p class="text-sm text-white font-medium mb-0">“N — Navigate: come gestire pressione, energia e Flow (senza andare in blocco o in stanca)”</p>
                             </div>
                         </div>
                         <div class="flex flex-wrap gap-3">
-                            <a href="https://www.linkedin.com/pulse/cos%C3%A8-davvero-il-coaching-e-cosa-non-%C3%A8-presente-futuro-carluccio-c4wve/" target="_blank" rel="noopener" class="btn-gold">
-                                Leggi & Iscriviti alla Rivista
+                            <a href="https://www.linkedin.com/in/claudiocarlucciocoaching/recent-activity/articles/" target="_blank" rel="noopener" class="js-rivista-latest btn-gold">
+                                Leggi l'Articolo 4 & Iscriviti
                                 <i data-lucide="external-link" class="w-4 h-4"></i>
                             </a>
                         </div>
@@ -463,7 +463,7 @@
                     </div>
                 </div>
 
-                <!-- Blocco B: I 3 Video YouTube (Organizzati con respiro) -->
+                <!-- Blocco B: I 3 Video YouTube -->
                 <div id="video-sport-section" class="pt-10 border-t border-white/[0.06] scroll-mt-24">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
                         <div>
@@ -592,7 +592,11 @@
 
     <script>
         lucide.createIcons();
-        const NEWS_VERSION = 'v2';
+        const NEWS_VERSION = 'v3';
+        // Se vuoi puntare direttamente al link dell'Articolo 4 su LinkedIn, incollalo qui sotto:
+        const LINK_ARTICOLO_4 = "https://www.linkedin.com/in/claudiocarlucciocoaching/recent-activity/articles/";
+
+        document.querySelectorAll('.js-rivista-latest').forEach(a => { a.href = LINK_ARTICOLO_4; });
 
         function aggiornaStatoPallino() {
             const seen = localStorage.getItem('cc_news_seen') === NEWS_VERSION;
