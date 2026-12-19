@@ -3,18 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claudio Carluccio Coaching | Ecosistema di Performance & Metodo O.N.E.</title>
-    <meta name="description" content="Mappa il tuo potenziale con gli 8 Assessment interattivi gratuiti. Life, Business, Sport & Couple Coaching con alti standard etici.">
+    <title>Claudio Carluccio Coaching | Crescita Personale, Allineamento & Metodo O.N.E.</title>
+    <meta name="description" content="Claudio Carluccio, Coach diplomato Master Adamas (standard ICF Level 2) e PNL Practitioner. Percorsi di Life, Business, Sport & Couple Coaching, Metodo O.N.E. e strumenti gratuiti.">
     <link rel="icon" type="image/png" href="logo-claudio.png">
     <link rel="apple-touch-icon" href="logo-claudio.png">
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: { premium: { 950: '#040406', 900: '#0a0a0f', 800: '#12121a', champagne: '#E5D0A1', gold: '#D4AF37' } },
-                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                    colors: {
+                        premium: { 950: '#060911', 900: '#0b1220', 800: '#132036', champagne: '#E5D0A1', gold: '#D4AF37' }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
                 }
             }
         }
@@ -24,38 +29,62 @@
 
     <style>
         body {
-            background-color: #040406; color: #f5f5f7; font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh;
-            transition: background-color 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: #060911;
+            background-image:
+                radial-gradient(circle at 18% 6%, rgba(229, 208, 161, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 85% 65%, rgba(30, 58, 95, 0.25) 0%, transparent 48%);
+            color: #f5f5f7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
-        #ambient-bg-glow {
-            position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.85;
-            transition: background 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-            background: radial-gradient(circle at 50% 10%, rgba(229, 208, 161, 0.12) 0%, transparent 60%);
+        .gold-text {
+            background: linear-gradient(135deg, #FFF9EA 0%, #E5D0A1 50%, #B89358 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .bg-grid {
-            position: fixed; inset: 0; pointer-events: none; z-index: 1; background-size: 50px 50px;
-            background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 100%);
+        .lux-card {
+            background: rgba(16, 24, 39, 0.68);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s ease;
         }
-        .gold-text { background: linear-gradient(135deg, #FFF9EA 0%, #E5D0A1 50%, #B89358 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .lux-card { background: rgba(18, 18, 24, 0.65); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-        .lux-card:hover { transform: translateY(-4px); border-color: rgba(229, 208, 161, 0.4); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 25px -8px rgba(229, 208, 161, 0.12); }
-        .btn-gold { background: linear-gradient(135deg, #F3E5AB 0%, #E5D0A1 50%, #C5A059 100%); color: #050505; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; padding: 15px 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 10px 25px -8px rgba(229,208,161,0.45); transition: all 0.3s ease; cursor: pointer; }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -6px rgba(229,208,161,0.6); }
-        .btn-glass { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(229, 208, 161, 0.35); color: #E5D0A1; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; padding: 15px 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease; }
+        .lux-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(229, 208, 161, 0.38);
+            box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.75);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #E5D0A1 50%, #C5A059 100%);
+            color: #060911; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+            padding: 14px 24px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 10px 25px -8px rgba(229, 208, 161, 0.4); transition: all 0.25s ease; cursor: pointer;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -6px rgba(229, 208, 161, 0.55); }
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(229, 208, 161, 0.35); color: #E5D0A1;
+            font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+            padding: 14px 22px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.25s ease;
+        }
         .btn-glass:hover { background: rgba(229, 208, 161, 0.12); border-color: #E5D0A1; color: #fff; }
-        .nav-link { color: #a1a1aa; font-size: 13px; font-weight: 500; transition: color 0.3s; position: relative; }
+        .nav-link { color: #a1a1aa; font-size: 13px; font-weight: 500; transition: color 0.25s; position: relative; }
         .nav-link:hover, .nav-link.active { color: #fff; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 1.5px; bottom: -4px; left: 0; background-color: #E5D0A1; transition: width 0.3s; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 1.5px; bottom: -4px; left: 0; background-color: #E5D0A1; transition: width 0.25s; }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-        .news-trigger { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; background: rgba(229, 208, 161, 0.08); border: 1px solid rgba(229, 208, 161, 0.35); color: #E5D0A1; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; cursor: pointer; transition: all 0.25s ease; }
-        .news-trigger:hover { background: rgba(229, 208, 161, 0.18); border-color: #E5D0A1; color: #fff; transform: translateY(-1px); }
-        .news-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); animation: newsPulse 2s infinite; }
+        /* Pillola & Cassetto Novità */
+        .news-trigger {
+            position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px;
+            background: rgba(229, 208, 161, 0.08); border: 1px solid rgba(229, 208, 161, 0.35); color: #E5D0A1;
+            font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; transition: all 0.25s ease;
+        }
+        .news-trigger:hover { background: rgba(229, 208, 161, 0.18); border-color: #E5D0A1; color: #fff; }
+        .news-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; animation: newsPulse 2s infinite; }
         @keyframes newsPulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); } 70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
-
         #news-backdrop { position: fixed; inset: 0; background: rgba(4, 6, 12, 0.72); backdrop-filter: blur(6px); z-index: 9990; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
         #news-backdrop.open { opacity: 1; pointer-events: auto; }
         #news-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 440px; background: linear-gradient(180deg, #0b1322 0%, #07090f 100%); border-left: 1px solid rgba(229, 208, 161, 0.28); box-shadow: -25px 0 70px rgba(0, 0, 0, 0.85); z-index: 9999; transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; }
@@ -63,36 +92,11 @@
         .news-filter-btn { padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #a1a1aa; cursor: pointer; transition: all 0.2s ease; }
         .news-filter-btn:hover { color: #fff; border-color: rgba(229, 208, 161, 0.4); }
         .news-filter-btn.active { background: rgba(229, 208, 161, 0.18); border-color: #E5D0A1; color: #FFF9EA; }
-        .news-item-card { background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px; transition: border-color 0.25s ease, transform 0.25s ease; }
-        .news-item-card:hover { border-color: rgba(229, 208, 161, 0.4); transform: translateX(-2px); }
-
-        .compass-btn { width: 100%; text-align: left; padding: 14px 18px; border-radius: 10px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); color: #d4d4d8; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.25s; cursor: pointer; }
-        .compass-btn:hover { background: rgba(255, 255, 255, 0.05); border-color: rgba(229, 208, 161, 0.4); color: #fff; transform: translateX(3px); }
-        .compass-btn.active { background: linear-gradient(90deg, rgba(229, 208, 161, 0.16) 0%, transparent 100%); border-color: #E5D0A1; color: #fff; font-weight: 600; }
-        .highlighter-badge { position: relative; display: inline-block; padding: 3px 10px; border-radius: 4px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 10.5px; background: linear-gradient(90deg, var(--hl-bg, rgba(229, 208, 161, 0.25)) 0%, transparent 100%); color: var(--hl-text, #E5D0A1); border-left: 3px solid var(--hl-text, #E5D0A1); }
-        #chapter-tabs { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 8000; display: flex; flex-direction: column; gap: 8px; }
-        .chapter-tab { display: flex; align-items: center; justify-content: flex-end; padding: 7px 12px 7px 16px; border-radius: 8px 0 0 8px; background: rgba(14, 14, 20, 0.75); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.08); border-right: none; color: #71717a; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform: translateX(calc(100% - 24px)); cursor: pointer; }
-        .chapter-tab .tab-pip { width: 8px; height: 8px; border-radius: 50%; background: #3f3f46; margin-left: 10px; flex-shrink: 0; transition: background 0.3s; }
-        .chapter-tab:hover { transform: translateX(0); color: #ffffff; background: rgba(22, 22, 30, 0.95); }
-        .chapter-tab.active-tab { transform: translateX(0); color: #040406; background: var(--tab-color, #E5D0A1); border-color: var(--tab-color, #E5D0A1); box-shadow: -8px 0 24px -4px var(--tab-shadow, rgba(229, 208, 161, 0.45)); font-weight: 700; }
-        .chapter-tab.active-tab .tab-pip { background: #040406; }
-        @media (max-width: 1024px) { #chapter-tabs { display: none; } }
-        body.theme-hero { background-color: #040406; }
-        body.theme-bussola { background-color: #050814; }
-        body.theme-pilastri { background-color: #0c0817; }
-        body.theme-assessment { background-color: #05100f; }
-        body.theme-metodo { background-color: #060408; }
+        .news-item-card { background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px; transition: border-color 0.25s ease; }
+        .news-item-card:hover { border-color: rgba(229, 208, 161, 0.4); }
     </style>
 </head>
-<body class="antialiased selection:bg-premium-champagne selection:text-premium-950 theme-hero">
-
-    <aside id="chapter-tabs" aria-label="Indice rapido capitoli">
-        <a href="#hero-section" class="chapter-tab active-tab" data-target="hero-section" style="--tab-color: #E5D0A1; --tab-shadow: rgba(229, 208, 161, 0.5);"><span>Start • Home</span><span class="tab-pip"></span></a>
-        <a href="#bussola-section" class="chapter-tab" data-target="bussola-section" style="--tab-color: #48dbfb; --tab-shadow: rgba(72, 219, 251, 0.45);"><span>Fase 01 • Bussola</span><span class="tab-pip"></span></a>
-        <a href="#pilastri-section" class="chapter-tab" data-target="pilastri-section" style="--tab-color: #8c7ae6; --tab-shadow: rgba(140, 122, 230, 0.45);"><span>Fase 02 • Percorsi</span><span class="tab-pip"></span></a>
-        <a href="#assessment-section" class="chapter-tab" data-target="assessment-section" style="--tab-color: #1dd1a1; --tab-shadow: rgba(29, 209, 161, 0.45);"><span>Fase 03 • 8 Suite</span><span class="tab-pip"></span></a>
-        <a href="#metodo-section" class="chapter-tab" data-target="metodo-section" style="--tab-color: #d4af37; --tab-shadow: rgba(212, 175, 55, 0.5);"><span>Fase 04 • Metodo & Risultati</span><span class="tab-pip"></span></a>
-    </aside>
+<body class="antialiased selection:bg-premium-champagne selection:text-premium-950">
 
     <!-- PANNELLO NOVITÀ A COMPARSA -->
     <div id="news-backdrop" onclick="chiudiNovita()"></div>
@@ -109,13 +113,26 @@
 
         <div class="px-6 py-3.5 border-b border-white/[0.06] flex flex-wrap gap-2">
             <button type="button" class="news-filter-btn active" onclick="filtraNovita('all', this)">Tutte</button>
+            <button type="button" class="news-filter-btn" onclick="filtraNovita('protocolli', this)">Rivista & Protocolli</button>
             <button type="button" class="news-filter-btn" onclick="filtraNovita('coach', this)">Per i Coach</button>
             <button type="button" class="news-filter-btn" onclick="filtraNovita('sport', this)">Sport & Video</button>
-            <button type="button" class="news-filter-btn" onclick="filtraNovita('protocolli', this)">Protocolli</button>
         </div>
 
         <div id="news-list" class="p-6 space-y-4 overflow-y-auto flex-grow">
-            <!-- NUOVA: O.N.E. Profile Dedicato -->
+            <article class="news-item-card border-[#0A66C2]/50" data-cat="protocolli">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#0A66C2]/25 text-[#70b5f9] font-bold">Newsletter LinkedIn</span>
+                    <span class="text-[11px] text-gray-400">Dicembre 2026</span>
+                </div>
+                <h3 class="font-serif text-base font-bold text-white mb-1.5">Rivista O.N.E. — Prima Uscita Online</h3>
+                <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
+                    "Cos'è davvero il coaching (e cosa non è)": leggi il primo numero su LinkedIn e iscriviti per ricevere i prossimi approfondimenti.
+                </p>
+                <a href="https://www.linkedin.com/pulse/cos%C3%A8-davvero-il-coaching-e-cosa-non-%C3%A8-presente-futuro-carluccio-c4wve/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#70b5f9] hover:underline">
+                    Leggi su LinkedIn <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </article>
+
             <article class="news-item-card border-premium-champagne/40" data-cat="protocolli">
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#feca57]/20 text-[#feca57] font-bold">Nuovo Protocollo</span>
@@ -135,40 +152,12 @@
                     <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-premium-champagne/15 text-premium-champagne font-bold">Per i Coach</span>
                     <span class="text-[11px] text-gray-400">Novembre 2026</span>
                 </div>
-                <h3 class="font-serif text-base font-bold text-white mb-1.5">Online il nuovo Hub Digitale per Coach</h3>
+                <h3 class="font-serif text-base font-bold text-white mb-1.5">Hub Digitale per Coach (SSO)</h3>
                 <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    L'Area Riservata si trasforma in una plancia unica con Accesso Unico (SSO) dedicata ai colleghi Coach e alle Scuole di Formazione.
+                    Accesso unico a Generatore Contratto ICF (#01) e Simulatore Esame ACC/PCC (#02) dedicato a colleghi Coach e Scuole di Formazione.
                 </p>
                 <a href="area-riservata.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-premium-champagne hover:underline">
-                    Accedi all'Hub Coach <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </article>
-
-            <article class="news-item-card" data-cat="coach">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-premium-champagne/15 text-premium-champagne font-bold">Per i Coach • #02</span>
-                    <span class="text-[11px] text-gray-400">Novembre 2026</span>
-                </div>
-                <h3 class="font-serif text-base font-bold text-white mb-1.5">Simulatore Esame ICF (ACC / PCC)</h3>
-                <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    50 scenari situazionali Best/Worst sulle 8 Core Competencies ICF con punteggio scalato 200–600, timer ufficiale, Radar finale e drill sugli errori.
-                </p>
-                <a href="area-riservata.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-premium-champagne hover:underline">
-                    Apri nell'Area Riservata <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </article>
-
-            <article class="news-item-card" data-cat="coach">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-premium-champagne/15 text-premium-champagne font-bold">Per i Coach • #01</span>
-                    <span class="text-[11px] text-gray-400">Novembre 2026</span>
-                </div>
-                <h3 class="font-serif text-base font-bold text-white mb-1.5">Generatore Anagrafica & Contratto ICF</h3>
-                <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    Accordo ex art. 2230 c.c. + Informativa Privacy GDPR compilabile online, con caricamento del tuo logo personale ed esportazione PDF pulita.
-                </p>
-                <a href="area-riservata.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-premium-champagne hover:underline">
-                    Prova lo Strumento #01 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    Accedi all'Area Riservata <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
             </article>
 
@@ -179,7 +168,7 @@
                 </div>
                 <h3 class="font-serif text-base font-bold text-white mb-1.5">Il Mental Coaching in 60 Secondi</h3>
                 <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    Disponibile in Home la mini-serie visiva dedicata a Muay Thai, Pattinaggio Artistico e Pugilato: come trasformare la pressione in lucidità.
+                    Mini-serie visiva dedicata a Muay Thai, Pattinaggio Artistico e Pugilato: trasformare la pressione in lucidità.
                 </p>
                 <button type="button" onclick="vaiAiVideoInHome()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff6b6b] hover:underline">
                     Guarda i Video in Home <i data-lucide="play" class="w-3.5 h-3.5"></i>
@@ -193,24 +182,10 @@
                 </div>
                 <h3 class="font-serif text-base font-bold text-white mb-1.5">M.T.A. Audit 50 — Telemetria Mentale</h3>
                 <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    Rinnovata la schermata di accesso del protocollo diagnostico per atleti e club sportivi: 50 indicatori da gara mappati su 10 assi agonistici.
+                    Protocollo diagnostico per atleti e club sportivi: 50 indicatori da gara mappati su 10 assi agonistici.
                 </p>
                 <a href="mta.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#ff6b6b] hover:underline">
                     Scopri M.T.A. Audit 50 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
-            </article>
-
-            <article class="news-item-card" data-cat="protocolli">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#48dbfb]/15 text-[#48dbfb] font-bold">Protocolli & Sito</span>
-                    <span class="text-[11px] text-gray-400">Aggiornamento</span>
-                </div>
-                <h3 class="font-serif text-base font-bold text-white mb-1.5">Nuovo Sistema Feedback a 5 Stelle</h3>
-                <p class="text-xs text-gray-300 font-light leading-relaxed mb-3">
-                    Aggiornata la pagina Risultati con il modulo recensioni interattivo a stelle per raccogliere i riscontri verificati di atleti, manager e coach.
-                </p>
-                <a href="testimonianza.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#48dbfb] hover:underline">
-                    Vai alle Testimonianze <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
             </article>
         </div>
@@ -221,11 +196,9 @@
         </div>
     </aside>
 
-    <div id="ambient-bg-glow"></div>
-    <div class="bg-grid"></div>
-
-    <header class="fixed top-0 left-0 right-0 z-[9000] py-4 px-6 md:px-12 bg-premium-950/80 backdrop-blur-2xl border-b border-white/[0.06]">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <!-- HEADER ESSENZIALE -->
+    <header class="fixed top-0 left-0 right-0 z-[9000] py-4 px-6 md:px-12 bg-premium-950/85 backdrop-blur-2xl border-b border-white/[0.06]">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
             <a href="index.html" class="font-serif text-xl md:text-2xl font-bold tracking-wider text-white flex items-center gap-1.5">
                 CLAUDIO<span class="gold-text">CARLUCCIO</span>
             </a>
@@ -242,7 +215,7 @@
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                     <span>Novità</span>
                 </button>
-                <a href="#bussola-section" class="btn-gold !py-2 !px-4 !text-[11px] !rounded-md">Inizia dal Test →</a>
+                <a href="contatti.html" class="btn-gold !py-2 !px-4 !text-[11px] !rounded-md">Call Gratuita →</a>
             </nav>
 
             <div class="flex lg:hidden items-center gap-2.5">
@@ -259,288 +232,359 @@
 
         <div id="mobile-menu" class="hidden lg:hidden bg-premium-900/95 backdrop-blur-2xl border-b border-white/10 px-6 py-6 mt-4 space-y-3 text-center rounded-b-2xl">
             <a href="index.html" class="block py-2 text-white font-semibold">Home</a>
-            <a href="assessment.html" class="block py-2 text-gray-300">Tutti gli Assessment</a>
-            <a href="servizi.html" class="block py-2 text-gray-300">I Miei Percorsi</a>
-            <a href="testimonianza.html" class="block py-2 text-gray-300">Testimonianze</a>
+            <a href="servizi.html" class="block py-2 text-gray-300">Percorsi</a>
+            <a href="assessment.html" class="block py-2 text-gray-300">Assessment Gratuiti</a>
+            <a href="testimonianza.html" class="block py-2 text-gray-300">Risultati</a>
             <a href="servizi-coach.html" class="block py-2 text-premium-champagne">Per i Coach</a>
-            <a href="area-riservata.html" class="block py-2 text-gray-300">Area Riservata</a>
-            <a href="contatti.html" class="block py-3 bg-premium-champagne text-premium-950 font-bold uppercase text-xs tracking-widest rounded-lg">Prenota Call</a>
+            <a href="area-riservata.html" class="block py-2 text-gray-300">Area Clienti</a>
+            <a href="contatti.html" class="block py-3 bg-premium-champagne text-premium-950 font-bold uppercase text-xs tracking-widest rounded-lg">Prenota Call Gratuita</a>
         </div>
     </header>
 
-    <main class="flex-grow pt-32 relative z-10">
+    <main class="flex-grow pt-28 md:pt-32">
 
-        <!-- 1. SEZIONE HERO -->
-        <section id="hero-section" class="scroll-section min-h-[82vh] flex items-center px-6 pb-20" data-theme="hero" data-glow="radial-gradient(circle at 50% 15%, rgba(229, 208, 161, 0.14) 0%, transparent 65%)">
-            <div class="max-w-4xl mx-auto w-full text-center">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-premium-champagne/10 border border-premium-champagne/30 text-premium-champagne text-[11px] uppercase tracking-[0.2em] font-semibold mb-6">
-                    <span class="w-2 h-2 rounded-full bg-premium-champagne animate-pulse"></span>
-                    Alti Standard Etici & Metodologici di Coaching
-                </div>
-                <h1 class="font-serif text-4xl sm:text-6xl xl:text-7xl font-bold text-white mb-6 leading-[1.1]">
-                    Observe. Navigate.<br><span class="gold-text">Enter the Flow.</span>
-                </h1>
-                <p class="text-gray-300 font-light text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Un ecosistema di <strong class="text-white font-medium">Life, Business, Sport & Couple Coaching</strong> per trasformare l'autoconsapevolezza in decisioni chiare. Mappa gratuitamente i tuoi driver in 2 minuti.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="#bussola-section" class="btn-gold">Mappa il Tuo Potenziale <i data-lucide="compass" class="w-4 h-4"></i></a>
-                    <a href="assessment.html" class="btn-glass"><i data-lucide="layout-grid" class="w-4 h-4 text-premium-champagne"></i> Esplora gli 8 Assessment</a>
+        <!-- ==========================================================
+             1. ACCOGLIENZA: FOTO + PRESENTAZIONE CHIARA
+        ========================================================== -->
+        <section class="py-12 md:py-20 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-[290px] sm:max-w-[340px] lg:max-w-full">
+                            <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-premium-champagne/25 via-transparent to-premium-champagne/10 blur-xl opacity-70 pointer-events-none"></div>
+                            <img src="claudio-coach.png" alt="Claudio Carluccio - Mental, Business e Sport Coach" class="relative w-full h-auto rounded-2xl border border-premium-champagne/40 shadow-2xl object-cover">
+                            <div class="relative -mt-5 mx-4 bg-premium-900/95 backdrop-blur-md border border-premium-champagne/35 rounded-xl px-4 py-3 text-center shadow-xl">
+                                <strong class="block font-serif text-white text-sm tracking-wide">Claudio Carluccio</strong>
+                                <span class="block text-[11px] text-premium-champagne font-medium mt-0.5">Diplomato Master Adamas (ICF Level 2) • PNL Practitioner</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-premium-champagne/10 border border-premium-champagne/30 text-premium-champagne text-[11px] uppercase tracking-[0.18em] font-semibold mb-5">
+                            Coaching Professionale • Crescita Personale
+                        </span>
+
+                        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-[1.15] mb-6">
+                            Benvenuto nel primo passo verso il tuo <span class="gold-text">allineamento</span>.
+                        </h1>
+
+                        <p class="text-gray-200 text-base md:text-lg font-light leading-relaxed mb-4">
+                            Sono <strong class="text-white font-semibold">Claudio Carluccio</strong>, diplomato al Master Adamas (secondo gli standard formativi ICF Level 2) e PNL Practitioner. Mi occupo di crescita personale e di facilitare il tuo <strong class="text-white font-medium">allineamento ed equilibrio</strong> — nella vita privata, nel lavoro, nello sport e nella coppia.
+                        </p>
+
+                        <p class="text-gray-300 text-sm md:text-base font-light leading-relaxed mb-8 border-l-2 border-premium-champagne/60 pl-4 text-left max-w-2xl mx-auto lg:mx-0">
+                            <strong class="text-premium-champagne font-semibold">Hai mai pensato di intraprendere un percorso di coaching?</strong><br>
+                            Qui sotto trovi la mappa ordinata di tutto ciò che offre questo sito: i percorsi, il Metodo O.N.E., la mia rivista su LinkedIn e i video brevi per iniziare a conoscerci.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start">
+                            <a href="#mappa-sito" class="btn-gold">
+                                Cosa trovi in questo sito
+                                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            </a>
+                            <a href="one-profile.html" class="btn-glass">
+                                Fai l'O.N.E. Profile (2 min) →
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
-        <!-- 2. SEZIONE BUSSOLA -->
-        <section id="bussola-section" class="scroll-section py-24 px-6" data-theme="bussola" data-glow="radial-gradient(circle at 50% 50%, rgba(72, 219, 251, 0.12) 0%, transparent 65%)">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="highlighter-badge mb-3" style="--hl-bg: rgba(72, 219, 251, 0.22); --hl-text: #48dbfb;">Fase 01 • Orientamento Intelligente</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">Qual è la tua sfida in questo momento?</h2>
-                    <p class="text-gray-400 text-sm font-light">Seleziona la tua esigenza: la bussola illumina lo strumento più adatto a te.</p>
+        <!-- ==========================================================
+             2. MAPPA DEL SITO: COSA TROVI E DOVE ANDARE (4 PORTE)
+        ========================================================== -->
+        <section id="mappa-sito" class="py-20 px-6 border-t border-white/[0.06] bg-white/[0.015] scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <span class="text-premium-champagne text-xs uppercase tracking-[0.22em] font-semibold block mb-2">Guida Rapida al Sito</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">Come orientarti qui dentro</h2>
+                    <p class="text-gray-400 text-sm font-light">Ogni sezione ha uno scopo preciso: scegli subito la porta più vicina a ciò che stai cercando.</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                    <div class="lg:col-span-6 space-y-2.5">
-                        <button type="button" onclick="cambiaBussola('flow', this)" class="compass-btn active"><span>"Voglio eliminare gli attriti sotto pressione ed entrare in stato di Flow"</span><i data-lucide="chevron-right" class="w-4 h-4 text-[#48dbfb]"></i></button>
-                        <button type="button" onclick="cambiaBussola('life', this)" class="compass-btn"><span>"Voglio rimettere in equilibrio vita privata, energia e obiettivi"</span><i data-lucide="chevron-right" class="w-4 h-4 text-[#48dbfb]"></i></button>
-                        <button type="button" onclick="cambiaBussola('business', this)" class="compass-btn"><span>"Sono un Manager e voglio potenziare leadership e gestione del team"</span><i data-lucide="chevron-right" class="w-4 h-4 text-[#48dbfb]"></i></button>
-                        <button type="button" onclick="cambiaBussola('sport', this)" class="compass-btn"><span>"Pratico sport e voglio dominare l'ansia pre-gara e il focus"</span><i data-lucide="chevron-right" class="w-4 h-4 text-[#48dbfb]"></i></button>
-                        <button type="button" onclick="cambiaBussola('coppia', this)" class="compass-btn"><span>"Vogliamo migliorare comunicazione e sintonia come coppia"</span><i data-lucide="chevron-right" class="w-4 h-4 text-[#48dbfb]"></i></button>
-                    </div>
-
-                    <div class="lg:col-span-6 flex">
-                        <div id="bussola-card" class="w-full lux-card p-8 rounded-xl border-2 border-[#48dbfb]/40 flex flex-col justify-between">
-                            <div>
-                                <span id="b-badge" class="inline-block text-[10px] uppercase tracking-widest px-3 py-1 rounded bg-[#48dbfb]/20 text-[#48dbfb] font-bold mb-3">Multi-Ambito • Consigliato</span>
-                                <h3 id="b-title" class="font-serif text-2xl md:text-3xl font-bold text-white mb-3">FLOW Assessment</h3>
-                                <p id="b-desc" class="text-gray-300 text-sm font-light leading-relaxed mb-6">Mappa i tuoi assi di prestazione (Comunicazione, Ecologia Biologica, Flow) per Business, Sport o Genitorialità.</p>
-                            </div>
-                            <div class="pt-5 border-t border-white/10 flex items-center justify-between">
-                                <a id="b-link" href="flow.html" class="btn-gold !py-2.5 !px-6">Avvia Questo Test →</a>
-                                <span class="text-xs text-gray-400">Gratuito • 2 Min</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. SEZIONE I 4 PILASTRI + VIDEO SPORT COACHING -->
-        <section id="pilastri-section" class="scroll-section py-24 px-6" data-theme="pilastri" data-glow="radial-gradient(circle at 50% 50%, rgba(140, 122, 230, 0.13) 0%, transparent 65%)">
-            <div class="max-w-7xl mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-14">
-                    <span class="highlighter-badge mb-3" style="--hl-bg: rgba(140, 122, 230, 0.24); --hl-text: #8c7ae6;">Fase 02 • Le Soluzioni Verticali</span>
-                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">I 4 Ambiti di Intervento</h2>
-                    <p class="text-gray-400 text-sm font-light">Percorsi mirati costruiti attorno alle tue leve motivazionali profonde.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="lux-card p-6 rounded-xl border-t-4 border-t-[#E5D0A1] flex flex-col justify-between">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <a href="servizi.html" class="lux-card p-6 border-t-2 border-t-[#E5D0A1] flex flex-col justify-between group">
                         <div>
-                            <div class="w-10 h-10 rounded-lg bg-[#E5D0A1]/15 text-[#E5D0A1] flex items-center justify-center mb-4"><i data-lucide="user" class="w-5 h-5"></i></div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-2">Life Coaching</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-6">Sblocca il tuo potenziale e ritrova chiarezza mentale per raggiungere i tuoi traguardi personali.</p>
-                        </div>
-                        <a href="assessment.html?test=ruota-vita" class="text-xs uppercase tracking-widest text-[#E5D0A1] font-semibold hover:underline">Ruota della Vita →</a>
-                    </div>
-
-                    <div class="lux-card p-6 rounded-xl border-t-4 border-t-[#8c7ae6] flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-lg bg-[#8c7ae6]/15 text-[#8c7ae6] flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-2">Business & Exec</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-6">Leadership esecutiva, negoziazione strategica e gestione ad alto rendimento del team.</p>
-                        </div>
-                        <a href="assessment.html?test=ruota-manager" class="text-xs uppercase tracking-widest text-[#8c7ae6] font-semibold hover:underline">Ruota Manager →</a>
-                    </div>
-
-                    <div class="lux-card p-6 rounded-xl border-t-4 border-t-[#ff6b6b] flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-lg bg-[#ff6b6b]/15 text-[#ff6b6b] flex items-center justify-center mb-4"><i data-lucide="swords" class="w-5 h-5"></i></div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-2">Sport Coaching</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-6">Gestione della pressione agonistica, focus totale e tenuta mentale per atleti e fighter.</p>
-                        </div>
-                        <a href="assessment.html?test=ruota-atleta" class="text-xs uppercase tracking-widest text-[#ff6b6b] font-semibold hover:underline">Ruota Atleta →</a>
-                    </div>
-
-                    <div class="lux-card p-6 rounded-xl border-t-4 border-t-[#ff9ff3] flex flex-col justify-between">
-                        <div>
-                            <div class="w-10 h-10 rounded-lg bg-[#ff9ff3]/15 text-[#ff9ff3] flex items-center justify-center mb-4"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
-                            <h3 class="font-serif text-lg font-bold text-white mb-2">Couple Coaching</h3>
-                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-6">Allineamento decisionale e superamento dei blocchi relazionali con il metodo ONE Match.</p>
-                        </div>
-                        <a href="couple-matching.html" class="text-xs uppercase tracking-widest text-[#ff9ff3] font-semibold hover:underline">Test di Coppia →</a>
-                    </div>
-                </div>
-
-                <!-- VIDEO SHOWCASE -->
-                <div id="video-sport-section" class="mt-20 pt-14 border-t border-white/[0.06] scroll-mt-24">
-                    <div class="text-center max-w-2xl mx-auto mb-10">
-                        <span class="highlighter-badge mb-3" style="--hl-bg: rgba(255, 107, 107, 0.22); --hl-text: #ff6b6b;">Il Mental Coaching in 60 Secondi</span>
-                        <h3 class="font-serif text-2xl md:text-3xl font-bold text-white mb-2">Dalla Pressione alla Lucidità in Gara</h3>
-                        <p class="text-gray-400 text-xs md:text-sm font-light">Tre discipline, una sola sfida: trasformare l'ansia pre-gara in presenza mentale.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="lux-card overflow-hidden rounded-xl border-t-2 border-t-[#ff6b6b] flex flex-col">
-                            <div class="aspect-video w-full bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/7PuvaqkIiBQ?rel=0" title="Mental Coaching per la Muay Thai | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-                            <div class="p-5 flex-grow flex flex-col justify-between">
-                                <div><span class="text-[10px] uppercase tracking-widest text-[#ff6b6b] font-bold block mb-1">Muay Thai</span><h4 class="font-serif text-base font-bold text-white mb-1.5">Sblocca il tuo Potenziale in Gara</h4><p class="text-gray-400 text-xs font-light leading-relaxed">Come gestire l'adrenalina prima del combattimento e salire sul ring lucidi.</p></div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-[#E5D0A1]/15 text-[#E5D0A1] flex items-center justify-center"><i data-lucide="compass" class="w-5 h-5"></i></div>
+                                <span class="text-[11px] font-bold text-gray-500">01</span>
                             </div>
+                            <h3 class="font-serif text-lg font-bold text-white mb-2 group-hover:text-premium-champagne transition-colors">Percorsi di Coaching</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-5">Come lavoro nei 4 ambiti: Life, Business & Leadership, Sport Performance e Couple Coaching.</p>
                         </div>
+                        <span class="text-xs font-semibold text-[#E5D0A1] uppercase tracking-wider">Vai ai Percorsi →</span>
+                    </a>
 
-                        <div class="lux-card overflow-hidden rounded-xl border-t-2 border-t-[#E5D0A1] flex flex-col">
-                            <div class="aspect-video w-full bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/bBsxAEsUdWA?rel=0" title="Mental Coaching per il Pattinaggio Artistico | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-                            <div class="p-5 flex-grow flex flex-col justify-between">
-                                <div><span class="text-[10px] uppercase tracking-widest text-[#E5D0A1] font-bold block mb-1">Pattinaggio Artistico</span><h4 class="font-serif text-base font-bold text-white mb-1.5">Trasforma l'Ansia in Eleganza</h4><p class="text-gray-400 text-xs font-light leading-relaxed">Ritrovare equilibrio, precisione e fluidità tecnica quando conta davvero.</p></div>
+                    <a href="assessment.html" class="lux-card p-6 border-t-2 border-t-[#1dd1a1] flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-[#1dd1a1]/15 text-[#1dd1a1] flex items-center justify-center"><i data-lucide="layout-grid" class="w-5 h-5"></i></div>
+                                <span class="text-[11px] font-bold text-gray-500">02</span>
                             </div>
+                            <h3 class="font-serif text-lg font-bold text-white mb-2 group-hover:text-[#1dd1a1] transition-colors">8 Assessment Gratuiti</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-5">Ruote interattive (Vita, Manager, Atleta), FLOW, ONE Match di coppia, Stress e O.N.E. Profile.</p>
                         </div>
+                        <span class="text-xs font-semibold text-[#1dd1a1] uppercase tracking-wider">Esplora gli Strumenti →</span>
+                    </a>
 
-                        <div class="lux-card overflow-hidden rounded-xl border-t-2 border-t-[#8c7ae6] flex flex-col">
-                            <div class="aspect-video w-full bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/ykV0hmU3LgA?rel=0" title="Mental Coaching per il Pugilato | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-                            <div class="p-5 flex-grow flex flex-col justify-between">
-                                <div><span class="text-[10px] uppercase tracking-widest text-[#8c7ae6] font-bold block mb-1">Pugilato</span><h4 class="font-serif text-base font-bold text-white mb-1.5">Supera la Pressione sul Ring</h4><p class="text-gray-400 text-xs font-light leading-relaxed">Tenuta mentale, focus sotto fatica e controllo emotivo tra una ripresa e l'altra.</p></div>
+                    <a href="testimonianza.html" class="lux-card p-6 border-t-2 border-t-[#8c7ae6] flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-[#8c7ae6]/15 text-[#8c7ae6] flex items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i></div>
+                                <span class="text-[11px] font-bold text-gray-500">03</span>
                             </div>
+                            <h3 class="font-serif text-lg font-bold text-white mb-2 group-hover:text-[#8c7ae6] transition-colors">Risultati & Esperienze</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-5">I feedback verificati di atleti, manager e professionisti che hanno già sperimentato il metodo.</p>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. SEZIONE SUITE 8 ASSESSMENT -->
-        <section id="assessment-section" class="scroll-section py-24 px-6" data-theme="assessment" data-glow="radial-gradient(circle at 50% 50%, rgba(29, 209, 161, 0.12) 0%, transparent 65%)">
-            <div class="max-w-7xl mx-auto">
-                <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
-                    <div>
-                        <span class="highlighter-badge mb-2" style="--hl-bg: rgba(29, 209, 161, 0.22); --hl-text: #1dd1a1;">Fase 03 • La Suite Interattiva</span>
-                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">8 Strumenti Diagnostici Gratuiti</h2>
-                    </div>
-                    <a href="assessment.html" class="btn-glass !py-2 !px-4 text-xs">Vedi Tutti nell'Hub →</a>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <a href="flow.html" class="lux-card p-5 rounded-xl border-l-2 border-l-[#d4af37] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#d4af37] font-bold block mb-1">Nuovo Protocollo</span><h4 class="font-serif text-base font-bold text-white mb-1">FLOW Assessment</h4><p class="text-gray-400 text-xs font-light mb-3">Mappa bio-relazionale e performance.</p></div>
-                        <span class="text-[11px] text-[#d4af37] font-semibold">Avvia →</span>
+                        <span class="text-xs font-semibold text-[#8c7ae6] uppercase tracking-wider">Leggi i Risultati →</span>
                     </a>
 
-                    <a href="profilo-decisionale.html" class="lux-card p-5 rounded-xl border-l-2 border-l-[#48dbfb] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#48dbfb] font-bold block mb-1">12 Domande</span><h4 class="font-serif text-base font-bold text-white mb-1">Profilo Decisionale</h4><p class="text-gray-400 text-xs font-light mb-3">Scopri le tue leve persuasive dominanti.</p></div>
-                        <span class="text-[11px] text-[#48dbfb] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="assessment.html?test=ruota-vita" class="lux-card p-5 rounded-xl border-l-2 border-l-[#E5D0A1] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#E5D0A1] font-bold block mb-1">11 Aree</span><h4 class="font-serif text-base font-bold text-white mb-1">Ruota della Vita</h4><p class="text-gray-400 text-xs font-light mb-3">Bilancio visivo del tuo equilibrio attuale.</p></div>
-                        <span class="text-[11px] text-[#E5D0A1] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="assessment.html?test=ruota-manager" class="lux-card p-5 rounded-xl border-l-2 border-l-[#8c7ae6] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#8c7ae6] font-bold block mb-1">8 Competenze</span><h4 class="font-serif text-base font-bold text-white mb-1">Ruota del Manager</h4><p class="text-gray-400 text-xs font-light mb-3">Analisi di leadership e negoziazione.</p></div>
-                        <span class="text-[11px] text-[#8c7ae6] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="assessment.html?test=ruota-atleta" class="lux-card p-5 rounded-xl border-l-2 border-l-[#ff6b6b] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#ff6b6b] font-bold block mb-1">Agonismo</span><h4 class="font-serif text-base font-bold text-white mb-1">Ruota dell'Atleta</h4><p class="text-gray-400 text-xs font-light mb-3">Mappa tenuta mentale e focus pre-gara.</p></div>
-                        <span class="text-[11px] text-[#ff6b6b] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="couple-matching.html" class="lux-card p-5 rounded-xl border-l-2 border-l-[#ff9ff3] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#ff9ff3] font-bold block mb-1">Coppia</span><h4 class="font-serif text-base font-bold text-white mb-1">ONE Match</h4><p class="text-gray-400 text-xs font-light mb-3">Radar comparativo per due partner.</p></div>
-                        <span class="text-[11px] text-[#ff9ff3] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="one-profile.html" class="lux-card p-5 rounded-xl border-l-2 border-l-[#feca57] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#feca57] font-bold block mb-1">Mindset • 12 Indicatori</span><h4 class="font-serif text-base font-bold text-white mb-1">O.N.E. Profile</h4><p class="text-gray-400 text-xs font-light mb-3">I tuoi tratti neuro-comportamentali.</p></div>
-                        <span class="text-[11px] text-[#feca57] font-semibold">Avvia →</span>
-                    </a>
-
-                    <a href="assessment.html?test=burnout" class="lux-card p-5 rounded-xl border-l-2 border-l-[#1dd1a1] flex flex-col justify-between">
-                        <div><span class="text-[9px] uppercase tracking-wider text-[#1dd1a1] font-bold block mb-1">Energia</span><h4 class="font-serif text-base font-bold text-white mb-1">Stress & Carico Mentale</h4><p class="text-gray-400 text-xs font-light mb-3">Misura affaticamento e lucidità.</p></div>
-                        <span class="text-[11px] text-[#1dd1a1] font-semibold">Avvia →</span>
+                    <a href="servizi-coach.html" class="lux-card p-6 border-t-2 border-t-[#48dbfb] flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-10 h-10 rounded-lg bg-[#48dbfb]/15 text-[#48dbfb] flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                                <span class="text-[11px] font-bold text-gray-500">04</span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-white mb-2 group-hover:text-[#48dbfb] transition-colors">Per Coach & Scuole</h3>
+                            <p class="text-gray-400 text-xs font-light leading-relaxed mb-5">Spazio B2B e Area Riservata con strumenti digitali dedicati: Contratto ICF e Simulatore Esame.</p>
+                        </div>
+                        <span class="text-xs font-semibold text-[#48dbfb] uppercase tracking-wider">Area Professionisti →</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- 5. SEZIONE METODO, TESTIMONIANZE & CALL -->
-        <section id="metodo-section" class="scroll-section py-24 px-6" data-theme="metodo" data-glow="radial-gradient(circle at 50% 50%, rgba(229, 208, 161, 0.13) 0%, transparent 65%)">
-            <div class="max-w-7xl mx-auto">
-                <div class="lux-card p-8 md:p-12 rounded-2xl border border-white/10 mb-16">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                        <div class="lg:col-span-4 flex justify-center">
-                            <img src="claudio-coach.png" alt="Claudio Carluccio" class="w-full max-w-xs h-auto rounded-xl border border-premium-champagne/30 shadow-2xl object-cover">
-                        </div>
-                        <div class="lg:col-span-8">
-                            <span class="highlighter-badge mb-2" style="--hl-bg: rgba(229, 208, 161, 0.22); --hl-text: #E5D0A1;">Fase 04 • L'Approccio</span>
-                            <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">Claudio Carluccio</h2>
-                            <p class="text-gray-300 font-light leading-relaxed mb-6 text-sm md:text-base">
-                                Affianco professionisti, atleti e coppie che vogliono superare i propri blocchi decisionali attraverso un metodo rigoroso fondato sui più elevati standard etici del coaching professionale.
+        <!-- ==========================================================
+             3. IL METODO O.N.E. + ASSAGGIO PRATICO IMMEDIATO
+        ========================================================== -->
+        <section id="metodo-one" class="py-20 px-6 border-t border-white/[0.06] scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span class="text-premium-champagne text-xs uppercase tracking-[0.22em] font-semibold block mb-2">Il Mio Approccio</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">Il Metodo <span class="gold-text">O.N.E.</span></h2>
+                    <p class="text-gray-300 text-sm md:text-base font-light leading-relaxed">
+                        Il coaching non è terapia e non dà ricette preconfezionate. È uno spazio riservato e strutturato, guidato da alti standard etici, che segue tre passi concreti per trasformare confusione e pressioni in decisioni lucide.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="lux-card p-7 border-t-2 border-t-[#E5D0A1]">
+                        <span class="font-serif text-3xl font-bold gold-text block mb-2">O.</span>
+                        <h3 class="font-serif text-lg font-bold text-white uppercase tracking-wider mb-2">Observe</h3>
+                        <p class="text-gray-300 text-xs font-light leading-relaxed">
+                            Fotografiamo la situazione reale senza giudizio, partendo da strumenti di osservazione oggettiva che tolgono il rumore di fondo.
+                        </p>
+                    </div>
+
+                    <div class="lux-card p-7 border-t-2 border-t-[#E5D0A1]">
+                        <span class="font-serif text-3xl font-bold gold-text block mb-2">N.</span>
+                        <h3 class="font-serif text-lg font-bold text-white uppercase tracking-wider mb-2">Navigate</h3>
+                        <p class="text-gray-300 text-xs font-light leading-relaxed">
+                            Leggiamo le leve che guidano le tue scelte sotto pressione e sciogliamo le interferenze che ti fanno ripetere gli stessi schemi.
+                        </p>
+                    </div>
+
+                    <div class="lux-card p-7 border-t-2 border-t-[#E5D0A1]">
+                        <span class="font-serif text-3xl font-bold gold-text block mb-2">E.</span>
+                        <h3 class="font-serif text-lg font-bold text-white uppercase tracking-wider mb-2">Evolve</h3>
+                        <p class="text-gray-300 text-xs font-light leading-relaxed">
+                            Traduce la nuova consapevolezza in passi sostenibili e misurabili nella tua vita, nel tuo lavoro, nello sport o nella coppia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Un solo assaggio pratico pulito in Home -->
+                <div class="lux-card p-7 md:p-8 border border-premium-champagne/35 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left">
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-[#feca57] font-bold block mb-1">Primo Passo Pratico • Gratuito</span>
+                        <h3 class="font-serif text-xl md:text-2xl font-bold text-white mb-1.5">Prova il Metodo in 2 minuti con l'O.N.E. Profile</h3>
+                        <p class="text-gray-300 text-xs md:text-sm font-light max-w-2xl">
+                            12 indicatori rapidi per ottenere subito il grafico Radar dei tuoi 6 driver decisionali (Drive, Logica, Empatia, Visione, Stabilità, Social) con restituzione gratuita di 30 minuti.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="one-profile.html" class="btn-gold whitespace-nowrap">Avvia O.N.E. Profile →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             4. MEDIA & APPROFONDIMENTI: RIVISTA O.N.E., LINKEDIN & VIDEO
+        ========================================================== -->
+        <section id="media-section" class="py-20 px-6 border-t border-white/[0.06] bg-white/[0.015] scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl mx-auto text-center mb-12">
+                    <span class="text-premium-champagne text-xs uppercase tracking-[0.22em] font-semibold block mb-2">Leggi & Guarda</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-3">Rivista O.N.E., LinkedIn e Video</h2>
+                    <p class="text-gray-400 text-sm font-light">Approfondimenti, articoli e pillole video per capire il mio modo di pensare prima ancora di parlarci.</p>
+                </div>
+
+                <!-- Blocco A: Rivista O.N.E. & Profilo LinkedIn -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+                    <div class="lg:col-span-7 lux-card p-7 md:p-8 border-l-4 border-l-[#0A66C2] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#0A66C2]/20 text-[#70b5f9] font-bold">Newsletter • Rivista O.N.E.</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-3">Segui la Rivista O.N.E. su LinkedIn</h3>
+                            <p class="text-gray-300 text-sm font-light leading-relaxed mb-4">
+                                Uno spazio editoriale dedicato al coaching autentico, alla lucidità decisionale e agli strumenti pratici di crescita personale — senza slogan motivazionali.
                             </p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs text-gray-300">
-                                <div class="p-3.5 rounded bg-white/[0.02] border border-white/5"><strong class="text-premium-champagne block mb-1">Standard ICF & PNL</strong>Formazione avanzata Adamas con standard formativi ICF Level 2.</div>
-                                <div class="p-3.5 rounded bg-white/[0.02] border border-white/5"><strong class="text-premium-champagne block mb-1">Osservazione Oggettiva</strong>Assessment mirati prima di ogni sessione per azzerare le perdite di tempo.</div>
-                            </div>
-                            <div class="flex flex-wrap gap-4">
-                                <a href="contatti.html" class="btn-gold">Prenota una Call Conoscitiva</a>
-                                <a href="servizi.html" class="btn-glass">I Miei Percorsi</a>
+                            <div class="bg-black/30 border border-white/10 rounded-xl p-4 mb-6">
+                                <span class="text-[10px] uppercase tracking-widest text-premium-champagne font-bold block mb-1">In evidenza • Numero 01</span>
+                                <p class="text-sm text-white font-medium mb-0">“Cos'è davvero il coaching (e cosa non è): presente e futuro”</p>
                             </div>
                         </div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.linkedin.com/pulse/cos%C3%A8-davvero-il-coaching-e-cosa-non-%C3%A8-presente-futuro-carluccio-c4wve/" target="_blank" rel="noopener" class="btn-gold">
+                                Leggi & Iscriviti alla Rivista
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 lux-card p-7 md:p-8 border-t-2 border-t-[#70b5f9] flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-[#0A66C2]/20 text-[#70b5f9] flex items-center justify-center mb-4">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-2">Restiamo in contatto su LinkedIn</h3>
+                            <p class="text-gray-300 text-xs md:text-sm font-light leading-relaxed mb-6">
+                                Sul mio profilo condivido riflessioni quotidiane su coaching, negoziazione, mental performance e progetti per aziende, atleti e colleghi coach.
+                            </p>
+                        </div>
+                        <a href="https://www.linkedin.com/in/claudiocarlucciocoaching" target="_blank" rel="noopener" class="btn-glass !border-[#70b5f9]/50 !text-[#70b5f9] hover:!bg-[#0A66C2]/20 w-full">
+                            Vai al mio Profilo LinkedIn →
+                        </a>
                     </div>
                 </div>
 
-                <div class="mb-16">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <!-- Blocco B: I 3 Video YouTube (Organizzati con respiro) -->
+                <div id="video-sport-section" class="pt-10 border-t border-white/[0.06] scroll-mt-24">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
                         <div>
-                            <span class="highlighter-badge mb-2" style="--hl-bg: rgba(229, 208, 161, 0.22); --hl-text: #E5D0A1;">Riscontri sul Campo</span>
-                            <h3 class="font-serif text-2xl md:text-3xl font-bold text-white">Chi ha già sperimentato il Metodo</h3>
+                            <span class="text-[#ff6b6b] text-xs uppercase tracking-[0.2em] font-semibold block mb-1.5">Mini-Serie YouTube • 60 Secondi</span>
+                            <h3 class="font-serif text-2xl md:text-3xl font-bold text-white">Il Mental Coaching in Gara</h3>
                         </div>
-                        <a href="testimonianza.html" class="text-xs uppercase tracking-widest text-premium-champagne hover:underline font-semibold">Tutte le Testimonianze →</a>
+                        <p class="text-gray-400 text-xs font-light max-w-md">Tre discipline diverse, una sola sfida: trasformare la pressione del momento decisivo in presenza mentale.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="lux-card p-6 rounded-xl border-t-2 border-t-[#ff6b6b] flex flex-col justify-between">
-                            <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">"Questo primo percorso mi ha aiutato sotto certi aspetti che prima non vedevo chiaramente, con Claudio mi sono trovato a mio agio nel parlare apertamente e tranquillamente. C’è tanto lavoro da fare ancora ma sono sicuro che con lui arriveremo a un risultato positivo che cerco da tempo."</p>
-                            <div class="pt-3 border-t border-white/5 flex items-center justify-between">
-                                <div><strong class="text-white font-serif text-sm block">Marco De Gennaro</strong><span class="text-[#ff6b6b] text-[10px] uppercase tracking-wider">Atleta di Muay Thai</span></div>
-                                <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        <div class="lux-card overflow-hidden border-t-2 border-t-[#ff6b6b] flex flex-col">
+                            <div class="aspect-video w-full bg-black">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/7PuvaqkIiBQ?rel=0" title="Mental Coaching per la Muay Thai | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[10px] uppercase tracking-widest text-[#ff6b6b] font-bold block mb-1">Muay Thai</span>
+                                <h4 class="font-serif text-base font-bold text-white mb-1">Sblocca il tuo Potenziale in Gara</h4>
+                                <p class="text-gray-400 text-xs font-light leading-relaxed">Gestire l'adrenalina prima del combattimento e salire sul ring lucidi.</p>
                             </div>
                         </div>
 
-                        <div class="lux-card p-6 rounded-xl border-t-2 border-t-[#E5D0A1] flex flex-col justify-between">
-                            <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">"Ho avuto il piacere di lavorare con Claudio, attraverso le domande mirate è riuscito a farmi capire il perché di un certo comportamento e a vedere la situazione da un punto di vista totalmente differente aiutandomi a trovare una strategia per poterlo cambiare. Grazie Claudio"</p>
-                            <div class="pt-3 border-t border-white/5 flex items-center justify-between">
-                                <div><strong class="text-white font-serif text-sm block">Samantha Palella</strong><span class="text-[#E5D0A1] text-[10px] uppercase tracking-wider">Coach</span></div>
-                                <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        <div class="lux-card overflow-hidden border-t-2 border-t-[#E5D0A1] flex flex-col">
+                            <div class="aspect-video w-full bg-black">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/bBsxAEsUdWA?rel=0" title="Mental Coaching per il Pattinaggio Artistico | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[10px] uppercase tracking-widest text-[#E5D0A1] font-bold block mb-1">Pattinaggio Artistico</span>
+                                <h4 class="font-serif text-base font-bold text-white mb-1">Trasforma l'Ansia in Eleganza</h4>
+                                <p class="text-gray-400 text-xs font-light leading-relaxed">Ritrovare equilibrio, precisione e fluidità tecnica sotto pressione.</p>
                             </div>
                         </div>
 
-                        <div class="lux-card p-6 rounded-xl border-t-2 border-t-[#8c7ae6] flex flex-col justify-between">
-                            <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">"Claudio è un professionista molto preparato, empatico, bravissimo nel tirare fuori il meglio di te e portarti a vedere soluzioni concrete."</p>
-                            <div class="pt-3 border-t border-white/5 flex items-center justify-between">
-                                <div><strong class="text-white font-serif text-sm block">Alessandro</strong><span class="text-[#8c7ae6] text-[10px] uppercase tracking-wider">Manager</span></div>
-                                <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        <div class="lux-card overflow-hidden border-t-2 border-t-[#8c7ae6] flex flex-col">
+                            <div class="aspect-video w-full bg-black">
+                                <iframe class="w-full h-full" src="https://www.youtube.com/embed/ykV0hmU3LgA?rel=0" title="Mental Coaching per il Pugilato | Claudio Carluccio" frameborder="0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            </div>
+                            <div class="p-5">
+                                <span class="text-[10px] uppercase tracking-widest text-[#8c7ae6] font-bold block mb-1">Pugilato</span>
+                                <h4 class="font-serif text-base font-bold text-white mb-1">Supera la Pressione sul Ring</h4>
+                                <p class="text-gray-400 text-xs font-light leading-relaxed">Tenuta mentale, focus sotto fatica e controllo tra una ripresa e l'altra.</p>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="lux-card p-8 rounded-xl border-t-2 border-t-premium-champagne text-center max-w-3xl mx-auto">
-                    <h3 class="font-serif text-2xl font-bold text-white mb-2">Cosa facciamo nei 30 minuti di Call Gratuita?</h3>
-                    <p class="text-gray-400 text-xs mb-6">Analizziamo la tua mappa, individuiamo l'interferenza principale e definiamo la tua rotta.</p>
-                    <a href="contatti.html" class="btn-gold">Scegli Data e Ora →</a>
+        <!-- ==========================================================
+             5. TESTIMONIANZE & CALL CONOSCITIVA GRATUITA
+        ========================================================== -->
+        <section class="py-20 px-6 border-t border-white/[0.06]">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-premium-champagne text-xs uppercase tracking-[0.22em] font-semibold block mb-2">Esperienze Reali</span>
+                        <h2 class="font-serif text-3xl font-bold text-white">Chi ha già lavorato con me</h2>
+                    </div>
+                    <a href="testimonianza.html" class="text-xs uppercase tracking-widest text-premium-champagne hover:underline font-semibold">Tutte le Testimonianze →</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <div class="lux-card p-6 border-t-2 border-t-[#ff6b6b] flex flex-col justify-between">
+                        <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">
+                            "Questo primo percorso mi ha aiutato sotto certi aspetti che prima non vedevo chiaramente, con Claudio mi sono trovato a mio agio nel parlare apertamente e tranquillamente. C’è tanto lavoro da fare ancora ma sono sicuro che con lui arriveremo a un risultato positivo che cerco da tempo."
+                        </p>
+                        <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+                            <div><strong class="text-white font-serif text-sm block">Marco De Gennaro</strong><span class="text-[#ff6b6b] text-[10px] uppercase tracking-wider">Atleta di Muay Thai</span></div>
+                            <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="lux-card p-6 border-t-2 border-t-[#E5D0A1] flex flex-col justify-between">
+                        <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">
+                            "Ho avuto il piacere di lavorare con Claudio, attraverso le domande mirate è riuscito a farmi capire il perché di un certo comportamento e a vedere la situazione da un punto di vista totalmente differente aiutandomi a trovare una strategia per poterlo cambiare. Grazie Claudio"
+                        </p>
+                        <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+                            <div><strong class="text-white font-serif text-sm block">Samantha Palella</strong><span class="text-[#E5D0A1] text-[10px] uppercase tracking-wider">Coach</span></div>
+                            <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        </div>
+                    </div>
+
+                    <div class="lux-card p-6 border-t-2 border-t-[#8c7ae6] flex flex-col justify-between">
+                        <p class="text-gray-300 font-light text-xs italic leading-relaxed mb-5">
+                            "Claudio è un professionista molto preparato, empatico, bravissimo nel tirare fuori il meglio di te e portarti a vedere soluzioni concrete."
+                        </p>
+                        <div class="pt-3 border-t border-white/5 flex items-center justify-between">
+                            <div><strong class="text-white font-serif text-sm block">Alessandro</strong><span class="text-[#8c7ae6] text-[10px] uppercase tracking-wider">Manager</span></div>
+                            <span class="text-[#E5D0A1] text-[10px]">★★★★★</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lux-card p-8 md:p-12 border border-premium-champagne/35 text-center max-w-3xl mx-auto">
+                    <span class="text-premium-champagne text-xs uppercase tracking-[0.22em] font-semibold block mb-3">Parliamone senza impegno</span>
+                    <h2 class="font-serif text-2xl md:text-3xl font-bold text-white mb-3">Prenota una Call Conoscitiva Gratuita di 30 minuti</h2>
+                    <p class="text-gray-300 text-sm font-light max-w-xl mx-auto mb-8 leading-relaxed">
+                        Ci conosciamo, mi racconti la tua sfida attuale (o leggiamo insieme il tuo assessment) e capiamo in totale trasparenza se un percorso di coaching è lo strumento giusto per te.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3.5 justify-center">
+                        <a href="contatti.html" class="btn-gold">Prenota la Call Gratuita →</a>
+                        <a href="https://wa.me/393293011117?text=Ciao%20Claudio%2C%20vorrei%20informazioni%20per%20una%20call%20conoscitiva%20gratuita." target="_blank" rel="noopener" class="btn-glass !border-emerald-400/50 !text-emerald-300 hover:!bg-emerald-500/15">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Scrivimi su WhatsApp
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-premium-950 border-t border-white/5 py-10 px-6 text-center text-xs text-gray-500 relative z-10">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <footer class="bg-premium-950 border-t border-white/5 py-10 px-6 text-center text-xs text-gray-500">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <a href="index.html" class="font-serif text-sm font-bold text-white tracking-widest">CLAUDIO<span class="text-premium-champagne">CARLUCCIO</span></a>
             <p>© 2026 Claudio Carluccio Coaching. Tutti i diritti riservati.</p>
-            <div class="flex gap-6">
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="servizi.html" class="hover:text-premium-champagne">Percorsi</a>
                 <a href="assessment.html" class="hover:text-premium-champagne">Assessment</a>
                 <a href="servizi-coach.html" class="hover:text-premium-champagne">Per i Coach</a>
                 <a href="area-riservata.html" class="hover:text-premium-champagne">Area Riservata</a>
+                <a href="https://www.linkedin.com/in/claudiocarlucciocoaching" target="_blank" rel="noopener" class="hover:text-[#70b5f9]">LinkedIn</a>
                 <a href="contatti.html" class="hover:text-premium-champagne">Contattami</a>
             </div>
         </div>
@@ -552,7 +596,9 @@
 
         function aggiornaStatoPallino() {
             const seen = localStorage.getItem('cc_news_seen') === NEWS_VERSION;
-            document.querySelectorAll('.js-news-dot').forEach(dot => { dot.style.display = seen ? 'none' : 'inline-block'; });
+            document.querySelectorAll('.js-news-dot').forEach(dot => {
+                dot.style.display = seen ? 'none' : 'inline-block';
+            });
         }
         aggiornaStatoPallino();
 
@@ -565,6 +611,7 @@
             localStorage.setItem('cc_news_seen', NEWS_VERSION);
             aggiornaStatoPallino();
         }
+
         function chiudiNovita() {
             document.getElementById('news-backdrop').classList.remove('open');
             const drawer = document.getElementById('news-drawer');
@@ -572,6 +619,7 @@
             drawer.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
         }
+
         function filtraNovita(cat, btn) {
             document.querySelectorAll('.news-filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -579,52 +627,18 @@
                 card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'block' : 'none';
             });
         }
+
         function vaiAiVideoInHome() {
             chiudiNovita();
-            setTimeout(() => { const el = document.getElementById('video-sport-section'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 220);
+            setTimeout(() => {
+                const el = document.getElementById('video-sport-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 220);
         }
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiNovita(); });
 
-        const sections = document.querySelectorAll('.scroll-section');
-        const glowElement = document.getElementById('ambient-bg-glow');
-        const tabs = document.querySelectorAll('.chapter-tab');
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const theme = entry.target.getAttribute('data-theme');
-                    const glow = entry.target.getAttribute('data-glow');
-                    const currentId = entry.target.getAttribute('id');
-                    document.body.className = `antialiased selection:bg-premium-champagne selection:text-premium-950 theme-${theme}`;
-                    if (glow && glowElement) glowElement.style.background = glow;
-                    tabs.forEach(tab => { tab.classList.toggle('active-tab', tab.getAttribute('data-target') === currentId); });
-                }
-            });
-        }, { root: null, threshold: 0.25 });
-        sections.forEach(sec => sectionObserver.observe(sec));
-        tabs.forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetEl = document.getElementById(tab.getAttribute('data-target'));
-                if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
-            });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') chiudiNovita();
         });
-
-        const bussolaData = {
-            flow: { badge: "Multi-Ambito • Consigliato", title: "FLOW Assessment", desc: "Mappa i tuoi assi di prestazione (Comunicazione, Ecologia Biologica, Flow) per Business, Sport o Genitorialità.", link: "flow.html" },
-            life: { badge: "Life & Balance", title: "La Ruota della Vita", desc: "Valuta le 11 aree chiave della tua vita per fotografare dove concentrare le tue energie personali.", link: "assessment.html?test=ruota-vita" },
-            business: { badge: "Business & Leadership", title: "La Ruota del Manager", desc: "Mappa le 8 leve di leadership e negoziazione per eliminare i colli di bottiglia operativi.", link: "assessment.html?test=ruota-manager" },
-            sport: { badge: "Sport Performance", title: "La Ruota dell'Atleta", desc: "Analizza preparazione, recupero, focus e motivazione per azzerare i cali di concentrazione in gara.", link: "assessment.html?test=ruota-atleta" },
-            coppia: { badge: "Couple Coaching", title: "ONE Match (Coppia)", desc: "Radar comparativo a turni per entrambi i partner per sbloccare la sincronia relazionale.", link: "couple-matching.html" }
-        };
-        function cambiaBussola(key, btn) {
-            document.querySelectorAll('.compass-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const d = bussolaData[key];
-            document.getElementById('b-badge').innerText = d.badge;
-            document.getElementById('b-title').innerText = d.title;
-            document.getElementById('b-desc').innerText = d.desc;
-            document.getElementById('b-link').href = d.link;
-        }
     </script>
 </body>
 </html>
