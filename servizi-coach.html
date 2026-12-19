@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servizi per Coach | Claudio Carluccio Coaching</title>
+    <title>Servizi per Coach & Abbonamento Area Riservata | Claudio Carluccio Coaching</title>
+    <meta name="description" content="Siti web, assessment interattivi e abbonamento alla Cassetta Digitale per Coach: contratto ICF, simulatore esame ACC/PCC e strumenti professionali pronti all'uso.">
     
     <link rel="icon" type="image/png" href="logo-claudio.png">
     <link rel="apple-touch-icon" href="logo-claudio.png">
@@ -19,7 +20,7 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
@@ -46,8 +47,8 @@
             position: relative; overflow: hidden;
             background: linear-gradient(135deg, #E5D0A1 0%, #C5A880 100%); color: #050505; 
             transition: all 0.35s ease; display: inline-flex; align-items: center; justify-content: center; 
-            gap: 8px; padding: 16px 32px; font-size: 12px; font-weight: 700; text-transform: uppercase; 
-            letter-spacing: 2px; border-radius: 4px; width: 100%; cursor: pointer;
+            gap: 8px; padding: 16px 30px; font-size: 12px; font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 2px; border-radius: 4px; cursor: pointer;
         }
         .btn-gold-solid::after {
             content: ''; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
@@ -56,13 +57,40 @@
         }
         .btn-gold-solid:hover::after { left: 130%; }
         .btn-gold-solid:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(229, 208, 161, 0.25); }
-        
-        .input-lead { 
-            width: 100%; padding: 16px 20px; margin: 8px 0 20px 0; box-sizing: border-box; 
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); 
-            color: white; border-radius: 4px; font-size: 15px; outline: none; transition: border-color 0.3s; 
+
+        .btn-outline-wa {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 15px 26px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.8px;
+            border-radius: 4px; border: 1px solid rgba(52, 211, 153, 0.5); color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.08); transition: all 0.3s ease;
         }
-        .input-lead:focus { border-color: #E5D0A1; background: rgba(229, 208, 161, 0.02); }
+        .btn-outline-wa:hover { background: #10b981; color: #050505; border-color: #10b981; transform: translateY(-2px); }
+
+        .tool-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: all 0.25s ease;
+        }
+        .tool-row:hover { border-color: rgba(229, 208, 161, 0.32); background: rgba(255, 255, 255, 0.035); }
+        .tool-row.live { border-left: 3px solid #10b981; }
+        .tool-row.soon { border-left: 3px solid rgba(229, 208, 161, 0.45); opacity: 0.92; }
+
+        .badge-live {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.2px;
+            background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+            white-space: nowrap;
+        }
+        .badge-soon {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.2px;
+            background: rgba(229, 208, 161, 0.12); color: #E5D0A1; border: 1px solid rgba(229, 208, 161, 0.35);
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body class="antialiased font-sans selection:bg-premium-champagne selection:text-premium-950">
@@ -107,15 +135,20 @@
     <main class="flex-grow pt-36 pb-24 relative px-6 z-10">
         <div class="max-w-7xl mx-auto">
             
+            <!-- HERO B2B -->
             <div class="text-center mb-20 flex flex-col items-center">
                 <span class="text-premium-champagne text-xs uppercase tracking-[0.3em] font-semibold mb-4 block">B2B Coaching Solutions</span>
                 <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">L'Infrastruttura per il <span class="text-premium-champagne">Tuo Successo</span></h1>
                 <p class="text-gray-400 font-light text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-                    La maggior parte dei coach possiede grandi competenze metodologiche, ma è rallentata da una gestione artigianale della professione. Costruisco ecosistemi digitali e fornisco strumenti interattivi per trasformare il tuo metodo in una pratica scalabile e ad alto valore percepito.
+                    La maggior parte dei coach possiede grandi competenze metodologiche, ma è rallentata da una gestione artigianale della professione. Costruisco ecosistemi digitali e metto a disposizione strumenti interattivi già pronti per trasformare il tuo metodo in una pratica scalabile e ad alto valore percepito.
                 </p>
-                <a href="contatti.html" class="btn-gold-solid max-w-sm">Richiedi una Consulenza Tecnica</a>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-xl">
+                    <a href="#abbonamento-coach" class="btn-gold-solid sm:w-auto">Scopri gli Strumenti in Abbonamento ↓</a>
+                    <a href="contatti.html" class="px-6 py-4 rounded border border-premium-champagne/35 text-premium-champagne text-xs font-semibold uppercase tracking-widest hover:bg-premium-champagne/10 transition-colors">Progetto Su Misura</a>
+                </div>
             </div>
 
+            <!-- 2 SERVIZI SU MISURA -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
                 <div class="glass-panel p-10 rounded-xl relative group">
                     <i data-lucide="layout-template" class="w-12 h-12 text-premium-champagne mb-6"></i>
@@ -125,7 +158,7 @@
                     </p>
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3 text-sm text-gray-300"><i data-lucide="check" class="w-4 h-4 text-premium-champagne"></i> Design Nero & Oro Premium</li>
-                        <li class="flex items-center gap-3 text-sm text-gray-300"><i data-lucide="check" class="w-4 h-4 text-premium-champagne"></i> Integrazione Calendly nativa</li>
+                        <li class="flex items-center gap-3 text-sm text-gray-300"><i data-lucide="check" class="w-4 h-4 text-premium-champagne"></i> Integrazione Calendly & WhatsApp nativa</li>
                         <li class="flex items-center gap-3 text-sm text-gray-300"><i data-lucide="check" class="w-4 h-4 text-premium-champagne"></i> Moduli di acquisizione diretti (Zero Manutenzione)</li>
                     </ul>
                 </div>
@@ -145,35 +178,174 @@
                 </div>
             </div>
 
-            <!-- LEAD MAGNET PER COACH -->
-            <div class="glass-panel p-10 md:p-14 rounded-xl max-w-3xl mx-auto border-t-2 border-t-premium-champagne mb-16 text-center shadow-2xl">
-                <span class="text-premium-champagne text-xs uppercase tracking-[0.3em] font-semibold mb-3 block">Risorsa Gratuita per Colleghi Coach</span>
-                <h3 class="font-serif text-3xl font-bold text-white mb-4">Scarica il Kit del Coach Digitale</h3>
-                <p class="text-gray-400 font-light text-sm max-w-lg mx-auto mb-8">Compila i tuoi dati per sbloccare immediatamente il Capitolo 1 del Whitepaper su come strutturare un ecosistema digitale ad alte performance.</p>
+            <!-- ==========================================================
+                 ABBONAMENTO AREA RISERVATA: CASSETTA DIGITALE PER COACH
+            ========================================================== -->
+            <section id="abbonamento-coach" class="glass-panel p-8 md:p-14 rounded-2xl border-t-2 border-t-premium-champagne shadow-2xl scroll-mt-28">
                 
-                <form action="https://formsubmit.co/claudiocarlucciocoaching@gmail.com" method="POST" class="max-w-md mx-auto text-left">
-                    <input type="hidden" name="_subject" value="📥 Nuovo Lead Coach: Download Kit del Coach Digitale">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://claudiocarlucciocoaching.com/guida.html">
-                    
-                    <label class="block text-xs uppercase tracking-widest text-premium-champagne mb-1">Nome e Cognome *</label>
-                    <input type="text" name="Nome_Coach" class="input-lead" placeholder="Inserisci il tuo nome e cognome" required>
-                    
-                    <label class="block text-xs uppercase tracking-widest text-premium-champagne mb-1">Indirizzo Email *</label>
-                    <input type="email" name="Email_Coach" class="input-lead" placeholder="latua@email.com" required>
+                <!-- Intestazione Hook Diretto -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-premium-champagne/10 border border-premium-champagne/30 text-premium-champagne text-[11px] uppercase tracking-[0.22em] font-semibold mb-4">
+                        Area Riservata in Abbonamento • Accesso Unico (SSO)
+                    </span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mb-5 leading-tight">
+                        Non sai come costruire tutto questo da solo? <span class="text-premium-champagne">È già pronto per te.</span>
+                    </h2>
+                    <p class="text-gray-300 font-light text-base md:text-lg leading-relaxed">
+                        Non devi imparare a programmare né perdere settimane dietro software complicati. <strong class="text-white font-medium">Contattami e attiva l'abbonamento all'Area Riservata Coach</strong>: entri con un unico accesso e utilizzi fin da subito tutti gli strumenti già attivi — più tutti quelli che rilasceremo nei prossimi mesi, inclusi senza costi extra.
+                    </p>
+                </div>
 
-                    <label class="block text-xs uppercase tracking-widest text-premium-champagne mb-1">Numero di Telefono *</label>
-                    <input type="tel" name="Telefono_Coach" class="input-lead" placeholder="Il tuo numero per contatto rapido" required oninput="this.value = this.value.replace(/[^0-9+]/g, '')">
-                    
-                    <div class="flex items-start gap-3 text-left p-4 bg-premium-900/50 rounded border border-white/5 my-4">
-                        <input type="checkbox" name="Consenso_GDPR" required class="mt-1 accent-premium-champagne cursor-pointer">
-                        <span class="text-xs text-gray-400">Acconsento al trattamento dei dati personali ai sensi del GDPR per ricevere la risorsa e comunicazioni professionali. *</span>
+                <!-- BLOCCO 1: STRUMENTI GIÀ DISPONIBILI -->
+                <div class="mb-12">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-5 pb-3 border-b border-white/10">
+                        <h3 class="font-serif text-xl md:text-2xl text-white font-semibold flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                            Già Disponibili nella Tua Area Riservata
+                        </h3>
+                        <span class="text-xs text-emerald-300 font-medium">Operativi da subito • Accesso immediato</span>
                     </div>
 
-                    <button type="submit" class="btn-gold-solid mt-2">Sblocca e Leggi la Guida Gratuita</button>
-                </form>
-            </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="tool-row live flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <h4 class="font-serif text-lg font-bold text-white">01. Generatore Anagrafica & Contratto ICF</h4>
+                                <span class="badge-live"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Disponibile Ora</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-gray-300 font-light leading-relaxed">
+                                Accordo di coaching ex art. 2230 c.c. + Informativa Privacy GDPR compilabili online in 2 minuti, con inserimento del <strong>tuo logo personale</strong> ed esportazione PDF pulita pronta per la firma.
+                            </p>
+                        </div>
+
+                        <div class="tool-row live flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <h4 class="font-serif text-lg font-bold text-white">02. Simulatore Esame ICF (ACC / PCC)</h4>
+                                <span class="badge-live"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Disponibile Ora</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-gray-300 font-light leading-relaxed">
+                                50 scenari situazionali Best/Worst sulle 8 Core Competencies ICF con timer ufficiale, punteggio scalato 200–600, grafico Radar finale e modalità ripasso mirato sugli errori.
+                            </p>
+                        </div>
+
+                        <div class="tool-row live flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <h4 class="font-serif text-lg font-bold text-white">03. Suite Ruote Interattive HD</h4>
+                                <span class="badge-live"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Disponibile Ora</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-gray-300 font-light leading-relaxed">
+                                Ruota della Vita, Ruota del Manager e Ruota dell'Atleta compilabili da PC e smartphone su cornice bianca ad alto contrasto, ideali per la prima sessione e per i check-in di percorso.
+                            </p>
+                        </div>
+
+                        <div class="tool-row live flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <h4 class="font-serif text-lg font-bold text-white">04. Protocolli Diagnostici & Report Radar</h4>
+                                <span class="badge-live"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Disponibile Ora</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-gray-300 font-light leading-relaxed">
+                                Accesso ai modelli strutturati di osservazione (O.N.E. Profile, FLOW, ONE Match di coppia e Analisi Carico Mentale) con restituzione grafica immediata ed export PDF per i tuoi debrief.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BLOCCO 2: IN ARRIVO (COMING SOON) -->
+                <div class="mb-12">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-5 pb-3 border-b border-white/10">
+                        <h3 class="font-serif text-xl md:text-2xl text-white font-semibold flex items-center gap-2.5">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-premium-champagne"></i>
+                            In Sviluppo — Inclusi nell'Abbonamento
+                        </h3>
+                        <span class="text-xs text-premium-champagne font-medium">Nuovi rilasci periodici inclusi</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Scheda Sessione & Diario Coachee</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Modello digitale per tracciare obiettivo di sessione, consapevolezze emerse e piano d'azione tra un incontro e l'altro con export PDF.
+                            </p>
+                        </div>
+
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Banca Domande Potenti ICF</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Libreria filtrabile per fase della sessione (Accordo, Esplorazione, Azione) e ambito (Life, Business, Sport, Coppia).
+                            </p>
+                        </div>
+
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Kit Pre-Sessione Coachee</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Link rapido da inviare al cliente 24h prima della sessione per arrivare in call già focalizzato su tema, priorità e risultati attesi.
+                            </p>
+                        </div>
+
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Generatore Proposte & Pacchetti PDF</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Crea in pochi clic preventivi e proposte di percorso eleganti per clienti privati, società sportive e aziende B2B.
+                            </p>
+                        </div>
+
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Modalità White-Label con Tuo Brand</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Applica automaticamente logo, colori e firma personale su tutti i report e i documenti che consegni ai tuoi clienti.
+                            </p>
+                        </div>
+
+                        <div class="tool-row soon flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="font-serif text-base font-bold text-white">Raccolta Feedback Post-Percorso</h4>
+                                <span class="badge-soon">Coming Soon</span>
+                            </div>
+                            <p class="text-xs text-gray-400 font-light leading-relaxed">
+                                Questionario etico guidato per misurare i risultati percepiti dal cliente e raccogliere testimonianze autorizzate a 5 stelle.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA DI ATTIVAZIONE ABBONAMENTO -->
+                <div class="bg-premium-950/80 border border-premium-champagne/30 rounded-xl p-7 md:p-9 text-center">
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-white mb-3">Attiva la tua Area Riservata Coach</h3>
+                    <p class="text-gray-300 text-sm font-light max-w-2xl mx-auto mb-7 leading-relaxed">
+                        Contattami per una breve dimostrazione dal vivo degli strumenti, conoscere le formule di abbonamento (per singoli Coach o Scuole di Coaching) e ricevere subito le tue credenziali personali.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="contatti.html" class="btn-gold-solid w-full sm:w-auto">
+                            Contattami per l'Abbonamento →
+                        </a>
+                        <a href="https://wa.me/393293011117?text=Ciao%20Claudio%2C%20sono%20un%20Coach%20e%20vorrei%20informazioni%20sull%27abbonamento%20all%27Area%20Riservata%20con%20gli%20strumenti%20digitali." target="_blank" rel="noopener" class="btn-outline-wa w-full sm:w-auto">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Scrivimi su WhatsApp
+                        </a>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/10">
+                        <a href="area-riservata.html" class="text-xs text-gray-400 hover:text-premium-champagne transition-colors inline-flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            Hai già le credenziali attive? <strong class="text-premium-champagne underline">Accedi all'Area Riservata →</strong>
+                        </a>
+                    </div>
+                </div>
+
+            </section>
 
         </div>
     </main>
@@ -184,6 +356,7 @@
             <p>© 2026 Claudio Carluccio Coaching. Tutti i diritti riservati.</p>
             <div class="flex gap-6">
                 <a href="servizi-coach.html" class="hover:text-premium-champagne transition-colors">Per i Coach</a>
+                <a href="area-riservata.html" class="hover:text-premium-champagne transition-colors">Area Riservata</a>
                 <a href="assessment.html" class="hover:text-premium-champagne transition-colors">Assessment</a>
                 <a href="contatti.html" class="hover:text-premium-champagne transition-colors">Contattami</a>
             </div>
